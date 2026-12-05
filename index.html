@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark" data-palette="midnight-coral" data-font="fraunces">
+<html lang="en" data-theme="light" data-palette="midnight-coral" data-font="fraunces">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -228,7 +228,7 @@ const addDays=(d,n)=>{let x=new Date(d);x.setDate(x.getDate()+n);return x};
 const monthStart=d=>new Date(d.getFullYear(),d.getMonth(),1);
 const fmt=(d,o)=>d.toLocaleDateString('en-US',o);
 const uid=()=>`h_${Date.now()}_${Math.random().toString(36).slice(2,7)}`;
-const defaultState={version:3,habits:[],log:{},theme:'dark',palette:'midnight-coral',fontPreset:'fraunces',createdAt:todayKey(),achievements:[]};
+const defaultState={version:3,habits:[],log:{},theme:'light',palette:'midnight-coral',fontPreset:'fraunces',createdAt:todayKey(),achievements:[]};
 let state=load(),page='today',monthCursor=new Date(),editingId=null,selectedColor=COLORS[0],toastTimer;
 function load(){try{const raw=localStorage.getItem('prxision_habits_v1')||localStorage.getItem('forma_habits_v1');if(raw){const x=JSON.parse(raw);const merged={...defaultState,...x,habits:Array.isArray(x.habits)?x.habits:[],log:x.log&&typeof x.log==='object'?x.log:{}};merged.habits=merged.habits.map(h=>({...h,color:h.color==='#8fa5ff'?'#9b8cff':h.color,createdOn:h.createdOn||merged.createdAt||todayKey()}));return merged}}catch(e){}return {...defaultState,habits:[{id:uid(),name:'Study for 1 hour',cat:'Study',color:COLORS[0],target:'60 minutes',desc:'',createdOn:todayKey()},{id:uid(),name:'Exercise',cat:'Fitness',color:COLORS[1],target:'',desc:'',createdOn:todayKey()},{id:uid(),name:'Read',cat:'Personal',color:COLORS[3],target:'10 pages',desc:'',createdOn:todayKey()}]}}
 function save(){try{localStorage.setItem('prxision_habits_v1',JSON.stringify(state))}catch(e){toast('Could not save — browser storage may be full.')}}
@@ -759,8 +759,20 @@ document.addEventListener('change',function(e){
   checkbox.setAttribute('aria-label','Mark '+task.title+' '+(task.done?'not done':'done'));
   toast(task.done?'Task complete':'Task reopened');
 },true);
-render();updateFocusUI();
+function renderFocus(){
+ const f=state.focus,available=state.tasks.filter(t=>!t.done).sort((a,b)=>a.date.localeCompare(b.date)),selected=taskById(f.taskId),mode=f.mode||'pomodoro',running=f.status==='running',paused=f.status==='paused',onBreak=mode==='pomodoro'&&['short-break','long-break'].includes(f.phase),mins=mode==='timer'?(f.durationMin||25):(f.phase==='long-break'?15:f.phase==='short-break'?5:25),quote=focusQuotes[(f.completedSessions||0)%focusQuotes.length];
+ let h=head('','Focus','');h+='<section class="focus-screen" aria-label="Focus timer"><p class="focus-quote">“'+esc(quote)+'”</p><div class="focus-mode-switch"><button type="button" data-focus-mode="pomodoro" class="'+(mode==='pomodoro'?'active':'')+'">Pomodoro</button><button type="button" data-focus-mode="timer" class="'+(mode==='timer'?'active':'')+'">Timer</button></div>';
+ h+='<div class="focus-mode">'+(mode==='pomodoro'?(onBreak?f.phase.replace('-',' ').toUpperCase():'FOCUS ROUND'):'CUSTOM TIMER')+' · '+mins+' MIN</div>';
+ if(mode==='timer'&&!running&&!paused)h+='<label class="focus-duration">Duration <select id="focusDuration"><option value="15" '+(mins===15?'selected':'')+'>15 min</option><option value="25" '+(mins===25?'selected':'')+'>25 min</option><option value="45" '+(mins===45?'selected':'')+'>45 min</option><option value="60" '+(mins===60?'selected':'')+'>60 min</option></select></label>';
+ h+='<div class="focus-clock-large" id="focusClock" aria-live="off">'+formatSeconds(running||paused?focusSeconds():mins*60)+'</div><div class="focus-task-label">'+(onBreak?'Take a short reset.':selected?'Working on: '+esc(selected.title):mode==='timer'?'A simple timer, ready whenever you are.':'Focus without a task, or link one below.')+'</div>';
+ h+='<div class="focus-actions-large">'+(running?'<button class="primary" id="focusToggle">Pause</button>':paused?'<button class="primary" id="focusToggle">Resume</button>':onBreak?'<button class="primary" id="focusStartBreak">Start break</button><button class="ghost" id="focusSkipBreak">Skip break</button>':'<button class="primary" id="focusStart">Start '+(mode==='timer'?'timer':'focus')+'</button>')+'<button class="ghost" id="focusReset">Reset</button></div>';
+ h+='<div class="focus-task-pick"><label for="focusTaskSelect">LINK A TASK (OPTIONAL)</label><select id="focusTaskSelect" '+((running||paused)?'disabled':'')+'><option value="">No task</option>'+available.map(t=>'<option value="'+esc(t.id)+'" '+(t.id===f.taskId?'selected':'')+'>'+esc(t.title)+'</option>').join('')+'</select></div><div class="focus-round-count">'+(f.completedSessions||0)+' Pomodoro rounds completed</div></section>';$('#main').innerHTML=h;
+}
+function startFocus(taskId){const f=state.focus;if(f.status==='running'||f.status==='paused')return;const mode=f.mode||'pomodoro',task=taskById(taskId||$('#focusTaskSelect')?.value||f.taskId),mins=mode==='timer'?Number($('#focusDuration')?.value||f.durationMin||25):25;if(mode==='pomodoro'&&['short-break','long-break'].includes(f.phase))return startBreak();Object.assign(f,{taskId:task?.id||'',mode,phase:'focus',durationMin:mins,remainingSec:mins*60,status:'running',endsAt:Date.now()+mins*60000});save();renderFocus();updateFocusUI();toast(mode==='timer'?'Timer started':'Focus started'+(task?' · '+task.title:''));}
+const focusStyle=document.createElement('style');focusStyle.textContent='.focus-mode-switch{display:flex;gap:8px;justify-content:center;margin:14px auto}.focus-mode-switch button,.focus-duration select{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:9px 14px;border-radius:10px}.focus-mode-switch button.active{background:var(--accent);color:#fff}.focus-duration{display:flex;justify-content:center;align-items:center;gap:10px;margin:10px;color:var(--muted)}';document.head.appendChild(focusStyle);
+document.addEventListener('click',function(e){const mode=e.target.closest('[data-focus-mode]');if(mode){e.preventDefault();e.stopImmediatePropagation();if(state.focus.status==='running'||state.focus.status==='paused')return;state.focus.mode=mode.dataset.focusMode;state.focus.phase='focus';state.focus.durationMin=25;state.focus.remainingSec=1500;save();renderFocus();return}if(e.target.closest('#focusStart')){e.preventDefault();e.stopImmediatePropagation();startFocus($('#focusTaskSelect')?.value);return}if(e.target.closest('#focusReset')){e.preventDefault();e.stopImmediatePropagation();stopFocus();state.focus.mode=state.focus.mode||'pomodoro';renderFocus();return}},true);
+document.addEventListener('change',function(e){if(e.target.id==='focusDuration'){state.focus.durationMin=Number(e.target.value);state.focus.remainingSec=state.focus.durationMin*60;save()}},true);
+const previousTickFocus=tickFocus;tickFocus=function(){const f=state.focus;if(f&&f.mode==='timer'&&f.status==='running'&&focusSeconds()<=0){f.status='idle';f.remainingSec=0;f.endsAt=null;save();updateFocusUI();renderFocus();toast('Timer complete');return}previousTickFocus()};render();updateFocusUI();
 </script>
 </body>
 </html>
-
