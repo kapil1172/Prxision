@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101318">
-<title>Prxision — Habit System</title>
+<meta name="theme-color" content="#191b18">
+<title>Prxision — Plan your week</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
 :root{
   color-scheme:dark;
   --bg:#090b14;--panel:#121727;--panel2:#1a2034;--line:#29314a;
@@ -68,20 +68,42 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 @keyframes sheetIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
 
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* A quieter, editorial interface: flat surfaces, restrained color, clear hierarchy. */
+:root{--bg:#191b18;--panel:#20231f;--panel2:#282c27;--line:#383d36;--text:#efeee6;--muted:#a4a69c;--soft:#d0d1c8;--accent:#a8b18c;--accent2:#899572;--green:#9db28a;--red:#d38f82;--amber:#d2bd88;--shadow:0 12px 28px #0002;--radius:15px;--surface-glow:#a8b18c0a}
+:root[data-theme="light"]{--bg:#f1f0e9;--panel:#faf9f4;--panel2:#e9e8df;--line:#d8d8cd;--text:#262923;--muted:#6c7066;--soft:#4b5047;--accent:#687653;--accent2:#586746;--green:#536d45;--red:#9b554a;--amber:#8f7440;--shadow:0 10px 24px #20231f0b;--surface-glow:#68765308}
+body{background:var(--bg);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:0}
+.app{max-width:1280px;padding-top:24px}
+.top{gap:16px;padding:5px 0 18px;margin-bottom:25px}
+.brand-home{gap:10px}.logo{width:38px;height:38px;border-radius:11px;background:var(--accent);box-shadow:none;color:#20231f;font:700 17px Georgia,serif}.brandname{font:650 18px/1 Georgia,"Times New Roman",serif;letter-spacing:-.25px}
+.topright{gap:8px}.topright .iconbtn{width:40px;height:40px;background:transparent;box-shadow:none}.topright .iconbtn:hover{transform:none;background:var(--panel2)}
+.quick-add-trigger{display:flex;align-items:center;gap:9px;margin-left:auto;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--soft);font-weight:600}.quick-add-trigger:hover{border-color:var(--accent);background:var(--panel)}.quick-add-trigger span{font-size:18px;line-height:1;color:var(--accent)}.quick-add-trigger kbd{font:500 10px ui-sans-serif,system-ui;color:var(--muted);border:1px solid var(--line);padding:2px 5px;border-radius:5px}
+.layout{grid-template-columns:174px minmax(0,1fr);gap:36px}.side-label{letter-spacing:1px;font-size:10px}.nav{gap:3px}.nav button{border-radius:9px;padding:11px 12px;transition:background .15s,color .15s}.nav button:hover{transform:none;background:var(--panel2)}.nav button.active{background:var(--panel2);border-color:transparent;box-shadow:inset 2px 0 var(--accent);color:var(--text)}
+.pagehead{margin-bottom:24px}.pagehead h1{font:500 clamp(34px,4vw,46px)/1.08 Georgia,"Times New Roman",serif;letter-spacing:-1.1px}.sub{font-size:12px;margin-top:7px}.card{background:var(--panel);border-radius:14px;box-shadow:none;transition:border-color .18s}.card:hover{transform:none;box-shadow:none}
+.progress-card{background:var(--panel);border-color:var(--line);min-height:112px}.ring{width:76px;height:76px}.ring strong{font:600 20px Georgia,serif}.ring .progress-value{stroke:var(--accent)}.metric-label{font-size:9px;letter-spacing:1.2px}.metric{font:600 29px/1.1 Georgia,"Times New Roman",serif;letter-spacing:-.4px}.progress-count{font:600 17px ui-sans-serif,system-ui}.habit-heading{margin:31px 0 13px}.habit-heading h2{font:500 21px Georgia,"Times New Roman",serif;letter-spacing:0}.habit{background:var(--panel);border-radius:12px;box-shadow:none;padding:13px 15px}.habit:hover{transform:none;box-shadow:none;border-color:var(--accent)}.habit-color{width:2px}.habit-name{font-weight:650}.check{background:transparent;border-color:var(--line);border-radius:9px}.check.done{background:var(--green);border-color:var(--green);color:#20231f;box-shadow:none}.check.skipped{background:var(--panel2);border-color:var(--line);color:var(--muted)}.status{width:auto;min-width:64px}.primary{background:var(--accent);color:#20231f;box-shadow:none;border-radius:9px;padding:10px 15px;font-weight:650}.primary:hover{transform:none;filter:brightness(1.04);box-shadow:none}.ghost,.smallbtn,.iconbtn{border-radius:9px}.ghost{background:transparent;padding:9px 12px}.iconbtn{background:transparent}.iconbtn:hover,.ghost:hover,.smallbtn:hover{transform:none;box-shadow:none;background:var(--panel2)}
+.stats-grid{gap:10px}.statbox{min-height:94px;padding:16px;border-radius:12px}.statbox .metric{font-size:26px}.two-col{gap:10px}.section-head{margin-bottom:12px}.section-head h3{font:600 15px Georgia,"Times New Roman",serif}.month-table th{font-size:9px}.dot{border-radius:6px}.dot.done{background:#37503b;color:#c7d7b9}.dot.skipped{background:#4d4940;color:#c5bdad}.dot.unlogged{color:#666b62}:root[data-theme="light"] .dot.done{background:#e2eadc;color:#405639}:root[data-theme="light"] .dot.skipped{background:#ece8dd;color:#756d5d}
+.modal{background:var(--panel);border-radius:16px;box-shadow:0 24px 70px #0005;animation:none}.modal-back{backdrop-filter:blur(5px)}.field input,.field select,.field textarea{border-radius:9px}.field input:focus,.field select:focus,.field textarea:focus{box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 14%,transparent)}.toast{border-radius:9px;box-shadow:0 8px 22px #0003}.badgeitem{padding:11px 0}.badgeicon{background:transparent;border:1px solid var(--line);border-radius:10px}.badgeitem.locked{opacity:.58}
+.week-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.week-nav{display:flex;align-items:center;gap:8px}.week-label{min-width:178px;text-align:center;font-weight:600;font-size:13px}.week-nav button{width:36px;height:36px;border:1px solid var(--line);background:transparent;border-radius:9px;color:var(--soft);font-size:18px}.week-nav button:hover{background:var(--panel2)}
+.quick-add-form{display:grid;grid-template-columns:minmax(140px,1fr) 150px auto;gap:8px;margin-bottom:14px}.quick-add-form input,.quick-add-form select{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:11px 12px;color:var(--text)}.quick-add-form input:focus,.quick-add-form select:focus{outline:2px solid var(--accent);outline-offset:1px}
+.focus-panel{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;align-items:center;gap:10px;margin-bottom:14px;padding:13px 15px;background:var(--panel);border:1px solid var(--line);border-radius:12px}.focus-title{font-weight:650}.focus-caption{font-size:11px;color:var(--muted);margin-top:2px}.focus-clock{font:500 23px Georgia,serif;font-variant-numeric:tabular-nums;min-width:70px;text-align:center}.focus-panel select{max-width:180px;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:9px}.focus-actions{display:flex;gap:6px}.focus-status{display:none}.focus-status.visible{display:inline-flex;align-items:center;gap:7px;color:var(--soft);font-size:12px;border:1px solid var(--line);background:var(--panel);border-radius:9px;padding:8px 10px}.focus-status strong{font-variant-numeric:tabular-nums;color:var(--text)}
+.week-days{display:grid;gap:8px}.week-day{display:grid;grid-template-columns:130px minmax(0,1fr);gap:15px;padding:15px;background:var(--panel);border:1px solid var(--line);border-radius:12px}.week-day.today{border-color:color-mix(in srgb,var(--accent) 62%,var(--line))}.week-day-head{display:flex;flex-direction:column;gap:3px}.week-day-name{font-weight:650}.week-day-date{font-size:11px;color:var(--muted)}.week-day-items{display:grid;gap:6px;min-width:0}.routine-line{display:flex;align-items:center;flex-wrap:wrap;gap:6px 9px;color:var(--muted);font-size:11px;padding-bottom:6px;border-bottom:1px solid var(--line)}.routine-name{display:inline-flex;align-items:center;gap:5px}.routine-name .state-mark{width:15px;height:15px;border:1px solid var(--line);border-radius:5px;display:inline-grid;place-items:center;font-size:10px;color:var(--accent);background:transparent}.task-row{display:flex;align-items:center;gap:9px;min-width:0;padding:5px 0}.task-row.done .task-title{text-decoration:line-through;color:var(--muted)}.task-check{appearance:none;width:18px;height:18px;flex:none;border:1px solid var(--line);border-radius:6px;background:transparent;display:grid;place-items:center;color:transparent}.task-check:checked{background:var(--accent);border-color:var(--accent);color:#20231f}.task-check:checked:after{content:'✓';font-size:12px;font-weight:700}.task-title{flex:1;min-width:0;overflow-wrap:anywhere}.task-meta{font-size:10px;color:var(--muted);white-space:nowrap}.task-actions{display:flex;gap:4px}.task-actions button{border:0;background:transparent;color:var(--muted);padding:5px 7px;border-radius:7px}.task-actions button:hover{background:var(--panel2);color:var(--text)}.week-empty{color:var(--muted);font-size:12px;padding:4px 0}.schedule-days{display:flex;flex-wrap:wrap;gap:7px}.schedule-days label{display:flex;align-items:center;gap:4px;color:var(--soft);font-size:12px}.schedule-days input{accent-color:var(--accent)}
+@media(max-width:700px){.app{padding:14px 14px 32px}.top{position:relative;flex-wrap:wrap;gap:10px;padding-bottom:13px;margin-bottom:14px}.brand-home{flex:1 1 auto;min-width:140px}.topright{flex:0 0 auto}.quick-add-trigger{order:3;margin-left:0;padding:7px 10px}.quick-add-trigger kbd{display:none}.layout{display:flex;flex-direction:column;gap:12px}.side{position:sticky;top:0;bottom:auto;z-index:8;margin:0;padding:5px;background:color-mix(in srgb,var(--bg) 94%,transparent);border-bottom:1px solid var(--line);backdrop-filter:blur(10px)}.nav{display:flex;overflow-x:auto;gap:3px;padding:0;border:0;background:transparent;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}.nav button{flex:0 0 auto;min-width:64px;min-height:42px;padding:8px 10px;white-space:nowrap}.nav button span{width:auto}.nav button.active{box-shadow:inset 0 -2px var(--accent);border-radius:7px 7px 0 0}.pagehead{margin:8px 0 18px}.pagehead h1{font-size:36px}.habit-heading{margin:24px 0 12px}.card{padding:16px;border-radius:12px}.progress-card{min-height:100px}.habit{padding:11px 10px;gap:8px}.habit-name{font-size:13px}.habit-meta{font-size:10px}.target{display:none}.check{width:38px;height:38px}.edit-habit{width:38px;height:38px}.status{min-width:52px;font-size:10px}.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.statbox{padding:13px;min-height:82px}.statbox .metric{font-size:23px}.two-col{grid-template-columns:1fr}.month-grid{margin:0 -4px;padding:0 4px}.month-table{min-width:760px}.month-table th:first-child,.month-table td:first-child{width:132px}.month-table td{height:33px}.week-day{grid-template-columns:82px minmax(0,1fr);gap:9px;padding:11px}.quick-add-form{grid-template-columns:minmax(0,1fr) 112px auto}.focus-panel{grid-template-columns:minmax(0,1fr) auto;gap:8px}.focus-panel select{grid-column:1/-1;grid-row:2;max-width:none;width:100%}.focus-clock{justify-self:end}.focus-actions{justify-self:end}.focus-title{font-size:13px}}
+@media(max-width:390px){.app{padding-left:11px;padding-right:11px}.brandname{font-size:17px}.topright .iconbtn{width:36px;height:36px}.week-day{grid-template-columns:1fr;gap:7px}.week-day-head{flex-direction:row;align-items:baseline;gap:8px}.quick-add-form{grid-template-columns:minmax(0,1fr) 94px auto}.quick-add-form input,.quick-add-form select{padding:9px 8px;font-size:12px}.quick-add-form .primary{padding:8px 10px}.focus-clock{font-size:21px}.date-label{min-width:120px}}
 </style>
 </head>
 <body>
 <div class="app">
 <header class="top">
   <a class="brand-home" href="#today" id="brandHome" aria-label="Prxision — Today"><div class="logo">P</div><div class="brandname">Prxision</div></a>
-  <div class="topright"><button class="iconbtn" id="themeBtn" title="Toggle theme">☼</button><button class="iconbtn" id="settingsShortcut" title="Settings">⚙</button></div>
+  <button class="quick-add-trigger" id="openQuickAdd" aria-label="Quick add a task"><span aria-hidden="true">＋</span>Quick add<kbd>N</kbd></button><button class="focus-status" id="focusStatus" aria-label="Return to focus timer"><span>Focus</span><strong id="focusStatusClock">25:00</strong></button><div class="topright"><button class="iconbtn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme">☼</button><button class="iconbtn" id="settingsShortcut" title="Settings" aria-label="Settings">⚙</button></div>
 </header>
 <div class="layout">
 <aside class="side">
   <div class="side-label">Workspace</div>
   <nav class="nav" id="nav">
     <button class="active" data-page="today"><span>◷</span>Today</button>
-    <button data-page="month"><span>▦</span>Monthly</button>
+    <button data-page="week"><span>▤</span>Week</button>
+    <button data-page="month"><span>▦</span>Month</button>
     <button data-page="insights"><span>⌁</span>Insights</button>
     <button data-page="achievements"><span>◇</span>Achievements</button>
     <button data-page="settings"><span>⚙</span>Settings</button>
@@ -95,12 +117,13 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 <div class="field full"><label for="habitName">HABIT NAME *</label><input id="habitName" maxlength="60" placeholder="e.g. Study Mathematics" required></div>
 <div class="field"><label for="habitCat">CATEGORY *</label><select id="habitCat"><option>Study</option><option>Health</option><option>Fitness</option><option>Personal</option><option>Mindfulness</option><option>Work</option><option>Other</option></select></div>
 <div class="field"><label for="habitTarget">DAILY TARGET (OPTIONAL)</label><input id="habitTarget" maxlength="50" placeholder="e.g. 45 minutes"></div>
+<div class="field full"><label>ACTIVE DAYS</label><div class="schedule-days"><label><input type="checkbox" data-schedule-day value="0"> Sun</label><label><input type="checkbox" data-schedule-day value="1"> Mon</label><label><input type="checkbox" data-schedule-day value="2"> Tue</label><label><input type="checkbox" data-schedule-day value="3"> Wed</label><label><input type="checkbox" data-schedule-day value="4"> Thu</label><label><input type="checkbox" data-schedule-day value="5"> Fri</label><label><input type="checkbox" data-schedule-day value="6"> Sat</label></div></div>
 <div class="field full"><label for="habitDesc">DESCRIPTION (OPTIONAL)</label><textarea id="habitDesc" maxlength="180" placeholder="A little context or intention..."></textarea></div>
 <div class="field full"><label>ACCENT COLOR</label><div class="colors" id="colorChoices"></div></div>
 </div><div class="modal-actions"><button type="button" class="ghost" id="deleteHabit" style="display:none">Delete habit</button><div style="display:flex;gap:9px;margin-left:auto"><button type="button" class="ghost" id="cancelModal">Cancel</button><button class="primary" type="submit">Save habit</button></div></div></form></div></div>
-<div class="toast" id="toast"></div><input type="file" id="importFile" accept="application/json,.json" hidden>
+<div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div><input type="file" id="importFile" accept="application/json,.json" hidden>
 <script>
-const $=s=>document.querySelector(s), COLORS=['#9b8cff','#55cbb4','#ff8caa','#6fa8ff','#b38cff','#f2a36f','#65c6e8','#a5c875'];
+const $=s=>document.querySelector(s), COLORS=['#a8b18c','#8ca39a','#c29c88','#b9a981','#8795a1'];
 const todayKey=()=>key(new Date()), key=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const fromKey=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
 const addDays=(d,n)=>{let x=new Date(d);x.setDate(x.getDate()+n);return x};
@@ -115,7 +138,7 @@ function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show'
 function habitStart(h){return h.createdOn||state.createdAt||todayKey()}
 function activeHabitsOn(k){return state.habits.filter(h=>k>=habitStart(h))}
 function dayStatus(hid,k){const habit=state.habits.find(h=>h.id===hid);if(!habit||k<habitStart(habit))return 'inactive';const v=state.log[k]?.[hid];if(v===1)return 'done';if(v===-1)return 'missed';if(k<todayKey())return 'missed';return 'pending'}
-function setStatus(hid,k){if(k>todayKey())return;state.log[k]??={};if(state.log[k][hid]===1)delete state.log[k][hid];else state.log[k][hid]=1;save();checkAchievements();syncTodayUI(hid,k)}
+function setStatus(hid,k){if(k>todayKey())return;state.log[k]??={};const wasDone=state.log[k][hid]===1;if(wasDone)delete state.log[k][hid];else state.log[k][hid]=1;save();checkAchievements();syncTodayUI(hid,k);toast(wasDone?'Completion undone':'Habit marked complete')}
 function completed(k){return activeHabitsOn(k).filter(h=>dayStatus(h.id,k)==='done').length}
 function percent(k){const active=activeHabitsOn(k).length;return active?Math.round(completed(k)/active*100):0}
 function currentStreak(){return state.habits.length?Math.max(0,...state.habits.map(h=>streak(h.id))):0}
@@ -131,9 +154,9 @@ function dateNav(label,unit){return `<div class="date-controls"><button data-dat
 function renderToday(){
  const k=todayKey(),done=completed(k),pct=percent(k),best=currentStreak();
  const todayLabel=fmt(new Date(),{weekday:'long',month:'long',day:'numeric'});
- let html=`<div class="pagehead today-head"><div><h1>Today</h1><p class="sub">${todayLabel}</p></div><div class="streak-pill" id="streakPill" title="Your longest active habit streak"><span class="streak-flame" aria-hidden="true">🔥</span><strong id="streakCount">${best}</strong><span class="streak-unit">day streak</span></div></div>`;
- html+=`<section class="grid overview"><div class="card progress-card"><div class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="progress-track" cx="50" cy="50" r="43" fill="none" stroke-width="8"/><circle class="progress-value" cx="50" cy="50" r="43" fill="none" stroke-width="8" stroke-linecap="round" stroke-dasharray="${2*Math.PI*43}" stroke-dashoffset="${2*Math.PI*43*(1-pct/100)}"/></svg><strong id="todayPercent">${pct}%</strong></div><div><div class="metric-label">DAILY COMPLETION</div><div class="progress-count"><span id="todayDoneCount">${done}</span><span class="muted-count"> / ${activeHabitsOn(k).length}</span></div></div></div></section>`;
- html+=`<div class="habit-heading"><h2>Your habits</h2><button class="primary" id="addHabit">＋ Add habit</button></div>`;
+ let html=`<div class="pagehead today-head"><div><h1>Today</h1><p class="sub">${todayLabel}</p></div><div class="streak-pill" id="streakPill" title="Best current streak across your habits" aria-label="Best current streak across your habits"><span class="streak-flame" aria-hidden="true">🔥</span><strong id="streakCount">${best}</strong><span class="streak-unit">day streak</span></div></div>`;
+ html+=`<section class="grid overview"><div class="card progress-card"><div class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="progress-track" cx="50" cy="50" r="43" fill="none" stroke-width="8"/><circle class="progress-value" cx="50" cy="50" r="43" fill="none" stroke-width="8" stroke-linecap="round" stroke-dasharray="${2*Math.PI*43}" stroke-dashoffset="${2*Math.PI*43*(1-pct/100)}"/></svg><strong id="todayPercent">${pct}%</strong></div><div><div class="metric-label" title="Completed habits divided by habits active today">TODAY COMPLETE</div><div class="progress-count"><span id="todayDoneCount">${done}</span><span class="muted-count"> / ${activeHabitsOn(k).length}</span></div></div></div></section>`;
+ html+=`<div class="habit-heading"><div><h2>Your habits</h2><div class="sub" style="margin-top:4px">Mark today complete; earlier unmarked days count as missed.</div></div><button class="primary" id="addHabit">＋ Add habit</button></div>`;
  if(!state.habits.length)html+=`<div class="empty"><strong>Your routine starts here.</strong>Add a habit to begin tracking.<br><br><button class="primary" id="addHabitEmpty">Create first habit</button></div>`;
  else html+=`<div class="habit-list">${state.habits.map(h=>{const status=dayStatus(h.id,k);return `<div class="habit"><div class="habit-color" style="background:${h.color}"></div><div class="habit-info"><div class="habit-name">${esc(h.name)}</div><div class="habit-meta">${esc(h.cat)}${h.desc?' · '+esc(h.desc):''}</div></div>${h.target?`<div class="target">${esc(h.target)}</div>`:''}<button class="check ${status==='done'?'done':status==='missed'?'missed':''}" data-check="${esc(h.id)}" title="${status==='done'?'Completed':status==='missed'?'Not done':'Pending'}" aria-label="Mark ${esc(h.name)} ${status==='done'?'not done':'done'}">${status==='done'?'✓':status==='missed'?'×':''}</button><div class="status">${status==='done'?'Done':status==='missed'?'Not done':'Pending'}</div><button class="iconbtn edit-habit" data-edit="${esc(h.id)}" title="Edit habit" aria-label="Edit ${esc(h.name)}">•••</button></div>`}).join('')}</div>`;
  $('#main').innerHTML=html;
@@ -141,7 +164,7 @@ function renderToday(){
 function renderMonth(){
  const y=monthCursor.getFullYear(),m=monthCursor.getMonth(),dim=new Date(y,m+1,0).getDate(),days=Array.from({length:dim},(_,i)=>new Date(y,m,i+1)),valid=days.filter(d=>key(d)<=todayKey()&&activeHabitsOn(key(d)).length>0);
  let html=head('', 'Monthly', '', dateNav(fmt(monthCursor,{month:'long',year:'numeric'}),'month'));
- html+=`<section class="grid stats-grid"><div class="card statbox"><div class="metric-label">COMPLETION</div><div class="metric">${rangeAverage(valid)}%</div></div><div class="card statbox"><div class="metric-label">CHECK-INS</div><div class="metric">${valid.reduce((sum,d)=>sum+completed(key(d)),0)}</div></div><div class="card statbox"><div class="metric-label">PERFECT DAYS</div><div class="metric">${valid.filter(d=>activeHabitsOn(key(d)).length&&percent(key(d))===100).length}</div></div><div class="card statbox"><div class="metric-label">HABITS</div><div class="metric">${state.habits.length}</div></div></section>`;
+ html+=`<section class="grid stats-grid"><div class="card statbox"><div class="metric-label" title="Average daily completion across days with at least one active habit">AVG. DAILY COMPLETE</div><div class="metric">${rangeAverage(valid)}%</div></div><div class="card statbox"><div class="metric-label">CHECK-INS</div><div class="metric">${valid.reduce((sum,d)=>sum+completed(key(d)),0)}</div></div><div class="card statbox"><div class="metric-label">PERFECT DAYS</div><div class="metric">${valid.filter(d=>activeHabitsOn(key(d)).length&&percent(key(d))===100).length}</div></div><div class="card statbox"><div class="metric-label" title="Habits created on or before the end of this month">HABITS ADDED</div><div class="metric">${state.habits.filter(h=>habitStart(h)<=key(days[days.length-1]||new Date(y,m,1))).length}</div></div></section>`;
  html+=`<div class="card"><div class="section-head"><h3>Daily activity</h3><small><span style="color:var(--green)">✓</span> Done&nbsp;&nbsp; <span style="color:var(--red)">×</span> Missed</small></div>${state.habits.length?`<div class="month-grid"><table class="month-table"><thead><tr><th>HABIT</th>${days.map(d=>`<th>${d.getDate()}<br>${fmt(d,{weekday:'narrow'})}</th>`).join('')}</tr></thead><tbody>${state.habits.map(h=>`<tr><td><span class="habit-label" style="border-left:3px solid ${h.color};padding-left:9px">${esc(h.name)}</span></td>${days.map(d=>{const status=dayStatus(h.id,key(d));const mark=status==='done'?'✓':status==='missed'?'×':'';return `<td><span class="dot ${status} ${key(d)===todayKey()?'today':''}" title="${key(d)} · ${status==='done'?'Done':status==='missed'?'Missed':status==='pending'?'Pending':'Not tracked'}">${mark}</span></td>`}).join('')}</tr>`).join('')}</tbody></table></div>`:'<div class="empty"><strong>No habits yet</strong>Add habits from Today to build your monthly history.</div>'}</div>`;
  $('#main').innerHTML=html;
 }
@@ -150,8 +173,8 @@ function renderInsights(){
  const overallDays=allDays(created,now).filter(d=>activeHabitsOn(key(d)).length),overall=overallDays.length?Math.round(overallDays.reduce((sum,d)=>sum+percent(key(d)),0)/overallDays.length):0;
  const thisAvg=rangeAverage(monthDays),total=totalDone();
  let html=head('', 'Insights', '');
- html+=`<section class="grid stats-grid"><div class="card statbox"><div class="metric-label">OVERALL</div><div class="metric">${overall}%</div></div><div class="card statbox"><div class="metric-label">THIS WEEK</div><div class="metric">${rangeAverage(week)}%</div></div><div class="card statbox"><div class="metric-label">THIS MONTH</div><div class="metric">${thisAvg}%</div></div><div class="card statbox"><div class="metric-label">TOTAL COMPLETED</div><div class="metric">${total}</div></div></section>`;
- html+=`<div class="two-col"><div class="card"><div class="section-head"><h3>Consistency this week</h3></div>${weekChart(week)}</div><div class="card"><div class="section-head"><h3>Streak records</h3></div>${state.habits.length?state.habits.map(h=>`<div class="habit-insight"><div><strong>${esc(h.name)}</strong></div><strong>${streak(h.id)} / ${longest(h.id)} days</strong></div>`).join(''):'<div class="empty">Add habits to see streak records.</div>'}</div></div>`;
+ html+=`<section class="grid stats-grid"><div class="card statbox"><div class="metric-label">OVERALL</div><div class="metric">${overall}%</div></div><div class="card statbox"><div class="metric-label" title="Average daily completion from Monday through today">WEEK TO DATE</div><div class="metric">${rangeAverage(week)}%</div></div><div class="card statbox"><div class="metric-label" title="Average daily completion from the first of this month through today">MONTH TO DATE</div><div class="metric">${thisAvg}%</div></div><div class="card statbox"><div class="metric-label">TOTAL COMPLETED</div><div class="metric">${total}</div></div></section>`;
+ html+=`<div class="two-col"><div class="card"><div class="section-head"><h3>Daily completion this week</h3><small>Monday through today</small></div>${weekChart(week)}</div><div class="card"><div class="section-head"><h3>Streak records</h3></div>${state.habits.length?state.habits.map(h=>`<div class="habit-insight"><div><strong>${esc(h.name)}</strong></div><strong>${streak(h.id)} / ${longest(h.id)} days</strong></div>`).join(''):'<div class="empty">Add habits to see streak records.</div>'}</div></div>`;
  const sorted=[...state.habits].map(h=>({...h,rate:overallDays.length?Math.round(overallDays.reduce((sum,d)=>sum+(dayStatus(h.id,key(d))==='done'?1:0),0)/Math.max(1,overallDays.filter(d=>key(d)>=habitStart(h)).length)*100):0})).sort((a,b)=>b.rate-a.rate);
  html+=`<div class="card" style="margin-top:14px"><div class="section-head"><h3>Habit consistency</h3></div>${sorted.length?sorted.map(h=>`<div class="habit-insight"><div><strong>${esc(h.name)}</strong><div class="mini-bar"><i style="width:${Math.min(100,h.rate)}%;background:${h.color}"></i></div></div><strong>${h.rate}%</strong></div>`).join(''):'<div class="empty">Add habits to see consistency.</div>'}</div>`;
  $('#main').innerHTML=html;
@@ -163,18 +186,18 @@ function checkAchievements(){const unlocked=ACH.filter(a=>a[4]()).map(a=>a[0]);c
 function renderAchievements(){let html=head('Milestones','Achievements','Quiet reminders of the progress you have made.');html+=`<div class="card"><div class="section-head"><h3>Your milestones</h3><small>${state.achievements.length} of ${ACH.length} unlocked</small></div>${ACH.map(a=>`<div class="badgeitem ${a[4]()?'':'locked'}"><div class="badgeicon">${a[3]}</div><div><strong>${a[1]}</strong><small>${a[2]}</small></div><div style="margin-left:auto;font-size:11px;color:var(--muted)">${a[4]?'Unlocked':'Locked'}</div></div>`).join('')}</div>`;$('#main').innerHTML=html}
 function renderSettings(){let html=head('Preferences','Settings','Tune your Prxision workspace.');html+=`<div class="card"><div class="section-head"><h3>Appearance</h3></div><div class="settings-row"><div><strong>Dark appearance</strong><small>Use the low-glare dark interface.</small></div><button class="toggle ${state.theme==='dark'?'on':''}" id="themeToggle" aria-label="Toggle dark theme"></button></div></div><div class="card" style="margin-top:14px"><div class="section-head"><h3>Your data</h3></div><div class="settings-row"><div><strong>Export backup</strong><small>Download habits and history as a JSON file.</small></div><button class="ghost" id="exportBtn">Export JSON</button></div><div class="settings-row"><div><strong>Import backup</strong><small>Restore data from a previous Prxision backup.</small></div><button class="ghost" id="importBtn">Choose file</button></div><div class="settings-row"><div><strong>Reset all data</strong><small>Remove habits and tracking history from this browser.</small></div><button class="ghost" id="resetBtn" style="color:var(--red)">Reset data</button></div></div><div class="card" style="margin-top:14px"><div class="section-head"><h3>About</h3></div><div class="settings-row"><div><strong>Prxision</strong><small>Version 1.4 · Your personal habit system</small></div><span class="metric-foot">Local storage</span></div><p class="metric-foot">Your information is saved in this browser on this device. Export a backup before clearing browser data. Cloud sync can be added in a future version.</p></div>`;$('#main').innerHTML=html}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function openModal(id=null){editingId=id;const h=id?state.habits.find(x=>x.id===id):null;$('#modalTitle').textContent=h?'Edit habit':'Add a habit';$('#habitName').value=h?.name||'';$('#habitCat').value=h?.cat||'Study';$('#habitTarget').value=h?.target||'';$('#habitDesc').value=h?.desc||'';selectedColor=h?.color||COLORS[0];$('#deleteHabit').style.display=h?'block':'none';$('#colorChoices').innerHTML=COLORS.map(c=>`<button type="button" data-color="${c}" class="${selectedColor===c?'selected':''}" style="background:${c}" aria-label="Choose color"></button>`).join('');$('#modalBack').classList.add('open');$('#habitName').focus()}
+function openModal(id=null){editingId=id;const h=id?state.habits.find(x=>x.id===id):null;$('#modalTitle').textContent=h?'Edit habit':'Add a habit';$('#habitName').value=h?.name||'';$('#habitCat').value=h?.cat||'Study';$('#habitTarget').value=h?.target||'';$('#habitDesc').value=h?.desc||'';document.querySelectorAll('[data-schedule-day]').forEach(x=>x.checked=(h?.daysOfWeek||[0,1,2,3,4,5,6]).includes(Number(x.value)));selectedColor=h?.color||COLORS[0];$('#deleteHabit').style.display=h?'block':'none';$('#colorChoices').innerHTML=COLORS.map(c=>`<button type="button" data-color="${c}" class="${selectedColor===c?'selected':''}" style="background:${c}" aria-label="Choose color"></button>`).join('');$('#modalBack').classList.add('open');$('#habitName').focus()}
 function closeModal(){$('#modalBack').classList.remove('open');editingId=null}
 $('#nav').addEventListener('click',e=>{const b=e.target.closest('[data-page]');if(b){page=b.dataset.page;render()}});
 $('#brandHome').addEventListener('click',e=>{e.preventDefault();page='today';render()});
 $('#main').addEventListener('click',e=>{
- const check=e.target.closest('[data-check]');if(check){setStatus(check.dataset.check,todayKey());return}
+ const check=e.target.closest('[data-check]');if(check){setStatus(check.dataset.check,check.dataset.day||todayKey());return}
  const edit=e.target.closest('[data-edit]');if(edit){openModal(edit.dataset.edit);return}
  if(e.target.closest('#addHabit')||e.target.closest('#addHabitEmpty')){openModal();return}
  const date=e.target.closest('[data-date]');if(date){let n=Number(date.dataset.date);monthCursor=new Date(monthCursor.getFullYear(),monthCursor.getMonth()+n,1);render();return}
 });
 $('#colorChoices').addEventListener('click',e=>{const b=e.target.closest('[data-color]');if(b){selectedColor=b.dataset.color;$('#colorChoices').querySelectorAll('button').forEach(x=>x.classList.toggle('selected',x===b))}});
-$('#habitForm').addEventListener('submit',e=>{e.preventDefault();const data={name:$('#habitName').value.trim(),cat:$('#habitCat').value,target:$('#habitTarget').value.trim(),desc:$('#habitDesc').value.trim(),color:selectedColor};if(!data.name)return;if(editingId){Object.assign(state.habits.find(h=>h.id===editingId),data)}else state.habits.push({id:uid(),createdOn:todayKey(),...data});const wasEditing=!!editingId;save();closeModal();render();toast(wasEditing?'Habit updated':'Habit added')});
+$('#habitForm').addEventListener('submit',e=>{e.preventDefault();const data={name:$('#habitName').value.trim(),cat:$('#habitCat').value,target:$('#habitTarget').value.trim(),desc:$('#habitDesc').value.trim(),color:selectedColor,daysOfWeek:[...document.querySelectorAll('[data-schedule-day]:checked')].map(x=>Number(x.value))};if(!data.name||!data.daysOfWeek.length){toast('Choose at least one active day');return;}if(editingId){Object.assign(state.habits.find(h=>h.id===editingId),data)}else state.habits.push({id:uid(),createdOn:todayKey(),...data});const wasEditing=!!editingId;save();closeModal();render();toast(wasEditing?'Habit updated':'Habit added')});
 function deleteCurrent(){if(!editingId)return;if(!confirm('Delete this habit and its recorded history?'))return;const id=editingId;state.habits=state.habits.filter(h=>h.id!==id);Object.keys(state.log).forEach(k=>{delete state.log[k][id]});save();closeModal();render();toast('Habit deleted')}
 $('#deleteHabit').addEventListener('click',deleteCurrent);$('#closeModal').addEventListener('click',closeModal);$('#cancelModal').addEventListener('click',closeModal);$('#modalBack').addEventListener('click',e=>{if(e.target.id==='modalBack')closeModal()});
 function toggleTheme(){state.theme=state.theme==='dark'?'light':'dark';save();document.documentElement.dataset.theme=state.theme;$('#themeBtn').textContent=state.theme==='dark'?'☼':'☾';$('#themeBtn').setAttribute('aria-label',state.theme==='dark'?'Switch to light appearance':'Switch to dark appearance');const setting=$('#themeToggle');if(setting)setting.classList.toggle('on',state.theme==='dark')}
@@ -187,7 +210,241 @@ $('#main').addEventListener('click',e=>{
 });
 $('#importFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());if(!data||!Array.isArray(data.habits)||!data.log||typeof data.log!=='object'||Array.isArray(data.log)||data.habits.some(h=>!h||typeof h.id!=='string'||typeof h.name!=='string'))throw Error('Invalid backup');if(!confirm('Importing will replace the current habits and history. Continue?'))return;state={...defaultState,...data};save();render();toast('Backup imported')}catch(err){toast('That file is not a valid Prxision backup.')}e.target.value=''});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
-render();
+// Prxision planner upgrade. Declared after the original functions so these
+// focused implementations replace the earlier habit-only views.
+state.version = 4;
+state.tasks = Array.isArray(state.tasks) ? state.tasks : [];
+state.focus = state.focus && typeof state.focus === 'object' ? state.focus : null;
+state.habits = state.habits.map((h, i) => ({
+  ...h,
+  color: COLORS.includes(h.color) ? h.color : COLORS[i % COLORS.length],
+  daysOfWeek: Array.isArray(h.daysOfWeek) ? h.daysOfWeek : [0, 1, 2, 3, 4, 5, 6]
+}));
+let weekCursor = fromKey(todayKey());
+let editingTaskId = null;
+let focusInterval = null;
+
+function mondayOf(date) {
+  const d = new Date(date);
+  d.setHours(0, 0, 0, 0);
+  d.setDate(d.getDate() - ((d.getDay() + 6) % 7));
+  return d;
+}
+function activeHabitsOn(k) {
+  const weekday = fromKey(k).getDay();
+  return state.habits.filter(h => k >= habitStart(h) && (h.daysOfWeek || [0,1,2,3,4,5,6]).includes(weekday));
+}
+function dayStatus(hid, k) {
+  const habit = state.habits.find(h => h.id === hid);
+  if (!habit || !activeHabitsOn(k).some(h => h.id === hid)) return 'inactive';
+  const value = state.log[k]?.[hid];
+  if (value === 1) return 'done';
+  if (value === -1) return 'skipped';
+  return k < todayKey() ? 'unlogged' : 'pending';
+}
+function streak(hid) {
+  let d = fromKey(todayKey());
+  if (dayStatus(hid, key(d)) !== 'done') d = addDays(d, -1);
+  let count = 0, scanned = 0;
+  while (scanned++ < 5000) {
+    const status = dayStatus(hid, key(d));
+    if (status === 'inactive') { d = addDays(d, -1); continue; }
+    if (status !== 'done') break;
+    count++; d = addDays(d, -1);
+  }
+  return count;
+}
+function longest(hid) {
+  const habit = state.habits.find(h => h.id === hid);
+  if (!habit) return 0;
+  let best = 0, run = 0;
+  for (let d = fromKey(habitStart(habit)), scanned = 0; key(d) <= todayKey() && scanned++ < 5000; d = addDays(d, 1)) {
+    const status = dayStatus(hid, key(d));
+    if (status === 'inactive') continue;
+    if (status === 'done') { run++; best = Math.max(best, run); }
+    else run = 0;
+  }
+  return best;
+}
+function currentStreak() { return state.habits.length ? Math.max(0, ...state.habits.map(h => streak(h.id))) : 0; }
+function setStatus(hid, k) {
+  if (k > todayKey() || !activeHabitsOn(k).some(h => h.id === hid)) return;
+  state.log[k] ??= {};
+  const old = state.log[k][hid];
+  if (old === 1) state.log[k][hid] = -1;
+  else if (old === -1) delete state.log[k][hid];
+  else state.log[k][hid] = 1;
+  if (!Object.keys(state.log[k]).length) delete state.log[k];
+  save();
+  checkAchievements();
+  render();
+  toast(old === 1 ? 'Marked skipped' : old === -1 ? 'Check-in cleared' : 'Routine completed');
+}
+function syncTodayUI() { render(); }
+function taskById(id) { return state.tasks.find(t => t.id === id); }
+function taskRow(task) {
+  return `<div class="task-row ${task.done ? 'done' : ''}">
+    <input class="task-check" type="checkbox" data-task-done="${esc(task.id)}" ${task.done ? 'checked' : ''} aria-label="Mark ${esc(task.title)} ${task.done ? 'not done' : 'done'}">
+    <span class="task-title">${esc(task.title)}</span>
+    ${task.focusMinutes ? `<span class="task-meta">${task.focusMinutes}m focused</span>` : ''}
+    <div class="task-actions"><button data-focus-task="${esc(task.id)}" aria-label="Focus on ${esc(task.title)}">Focus</button><button data-edit-task="${esc(task.id)}" aria-label="Edit ${esc(task.title)}">Edit</button></div>
+  </div>`;
+}
+function render() {
+  document.documentElement.dataset.theme = state.theme;
+  $('#themeBtn').textContent = state.theme === 'dark' ? '☼' : '☾';
+  $('#themeBtn').setAttribute('aria-label', state.theme === 'dark' ? 'Switch to light appearance' : 'Switch to dark appearance');
+  $('#nav').querySelectorAll('button').forEach(b => b.classList.toggle('active', b.dataset.page === page));
+  ({ today: renderToday, week: renderWeek, month: renderMonth, insights: renderInsights, achievements: renderAchievements, settings: renderSettings }[page] || renderToday)();
+  updateFocusUI();
+}
+function renderToday() {
+  const k = todayKey(), active = activeHabitsOn(k), done = completed(k), pct = percent(k);
+  const routines = active.map(h => {
+    const status = dayStatus(h.id, k);
+    return `<div class="habit"><div class="habit-color" style="background:${h.color}"></div><div class="habit-info"><div class="habit-name">${esc(h.name)}</div><div class="habit-meta">${esc(h.cat)}${h.target ? ' · ' + esc(h.target) : ''}</div></div><button class="check ${status === 'done' ? 'done' : status === 'skipped' ? 'skipped' : ''}" data-check="${esc(h.id)}" data-day="${k}" aria-label="Change ${esc(h.name)} status; currently ${status}">${status === 'done' ? '✓' : status === 'skipped' ? '–' : ''}</button><div class="status">${status === 'done' ? 'Done' : status === 'skipped' ? 'Skipped' : status === 'unlogged' ? 'Not logged' : 'To do'}</div><button class="iconbtn edit-habit" data-edit="${esc(h.id)}" aria-label="Edit ${esc(h.name)}">•••</button></div>`;
+  }).join('');
+  const tasks = state.tasks.filter(t => t.date === k);
+  let html = `<div class="pagehead today-head"><div><h1>Today</h1><p class="sub">${fmt(new Date(), { weekday: 'long', month: 'long', day: 'numeric' })}</p></div><div class="streak-pill" title="Best current streak across routines"><span aria-hidden="true">✳</span><strong>${currentStreak()}</strong><span class="streak-unit">day streak</span></div></div>`;
+  html += `<section class="grid overview"><div class="card progress-card"><div class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="progress-track" cx="50" cy="50" r="43" fill="none" stroke-width="8"/><circle class="progress-value" cx="50" cy="50" r="43" fill="none" stroke-width="8" stroke-linecap="round" stroke-dasharray="${2 * Math.PI * 43}" stroke-dashoffset="${2 * Math.PI * 43 * (1 - pct / 100)}"/></svg><strong>${pct}%</strong></div><div><div class="metric-label">ROUTINES COMPLETE</div><div class="progress-count">${done}<span class="muted-count"> / ${active.length}</span></div></div></div></section>`;
+  html += `<div class="habit-heading"><h2>Routines</h2><button class="primary" id="addHabit">＋ Add routine</button></div>${active.length ? `<div class="habit-list">${routines}</div>` : `<div class="week-empty">${state.habits.length ? 'No routines scheduled today.' : 'Add one routine to get started.'}</div>`}`;
+  html += `<div class="habit-heading"><h2>Today's plan</h2><button class="ghost" id="openQuickAddInline">＋ Add task</button></div>${tasks.length ? `<div class="habit-list">${tasks.map(taskRow).join('')}</div>` : `<div class="week-empty">No tasks planned today.</div>`}`;
+  $('#main').innerHTML = html;
+}
+function renderWeek() {
+  const start = mondayOf(weekCursor), days = Array.from({ length: 7 }, (_, i) => addDays(start, i)), end = days[6];
+  const tasks = state.tasks.filter(t => t.date >= key(start) && t.date <= key(end));
+  const available = tasks.filter(t => !t.done), selected = state.focus?.taskId || available[0]?.id || '';
+  const focus = state.focus, seconds = focus ? focusSeconds() : 25 * 60;
+  let html = head('', 'Week', '');
+  html += `<div class="week-toolbar"><div class="week-nav"><button data-week-shift="-1" aria-label="Previous week">‹</button><div class="week-label">${fmt(start, { month: 'short', day: 'numeric' })} – ${fmt(end, { month: 'short', day: 'numeric', year: 'numeric' })}</div><button data-week-shift="1" aria-label="Next week">›</button></div><button class="ghost" data-week-shift="0">Today</button></div>`;
+  html += `<form class="quick-add-form" id="weekQuickAdd"><input id="weekTaskTitle" maxlength="100" placeholder="Add a task…" aria-label="New task" required><input id="weekTaskDate" type="date" value="${key(fromKey(todayKey()) >= start && fromKey(todayKey()) <= end ? fromKey(todayKey()) : start)}" aria-label="Task date"><button class="primary" type="submit">Add</button></form>`;
+  html += `<section class="focus-panel" aria-label="Task focus timer"><div><div class="focus-title">${focus ? `Focusing: ${esc(taskById(focus.taskId)?.title || 'Task')}` : 'Focus on one task'}</div><div class="focus-caption">${focus ? 'A quiet sprint. Pause whenever you need.' : 'Choose a task and start a short work session.'}</div></div><div class="focus-clock" id="focusClock">${formatSeconds(seconds)}</div><select id="focusTaskSelect" aria-label="Choose a task for focus">${available.map(t => `<option value="${esc(t.id)}" ${t.id === selected ? 'selected' : ''}>${esc(t.title)}</option>`).join('') || '<option value="">Add a task first</option>'}</select><div class="focus-actions">${focus ? `<button class="ghost" id="focusToggle">${focus.status === 'running' ? 'Pause' : 'Resume'}</button><button class="ghost" id="focusStop">Stop</button>` : `<button class="primary" id="focusStart" ${available.length ? '' : 'disabled'}>Start</button>`}</div></section>`;
+  html += `<section class="week-days">${days.map(d => {
+    const dk = key(d), routines = activeHabitsOn(dk), dayTasks = state.tasks.filter(t => t.date === dk).sort((a, b) => Number(a.done) - Number(b.done));
+    const routineLine = routines.length ? `<div class="routine-line"><span>Routines</span>${routines.map(h => { const st = dayStatus(h.id, dk); return `<span class="routine-name"><button class="state-mark" data-check="${esc(h.id)}" data-day="${dk}" ${dk > todayKey() ? 'disabled' : ''} aria-label="${esc(h.name)}: ${st}">${st === 'done' ? '✓' : st === 'skipped' ? '–' : ''}</button>${esc(h.name)}</span>`; }).join('')}</div>` : '';
+    return `<article class="week-day ${dk === todayKey() ? 'today' : ''}"><div class="week-day-head"><span class="week-day-name">${fmt(d, { weekday: 'long' })}${dk === todayKey() ? ' · Today' : ''}</span><span class="week-day-date">${fmt(d, { month: 'short', day: 'numeric' })}</span></div><div class="week-day-items">${routineLine}${dayTasks.length ? dayTasks.map(taskRow).join('') : `<div class="week-empty">${routines.length ? 'No tasks planned.' : 'Nothing planned.'}</div>`}</div></article>`;
+  }).join('')}</section>`;
+  $('#main').innerHTML = html;
+  updateFocusUI();
+}
+function renderMonth() {
+  const y = monthCursor.getFullYear(), m = monthCursor.getMonth(), dim = new Date(y, m + 1, 0).getDate();
+  const days = Array.from({ length: dim }, (_, i) => new Date(y, m, i + 1));
+  const valid = days.filter(d => key(d) <= todayKey() && activeHabitsOn(key(d)).length);
+  let html = head('', 'Month', '', dateNav(fmt(monthCursor, { month: 'long', year: 'numeric' }), 'month'));
+  html += `<section class="grid stats-grid"><div class="card statbox"><div class="metric-label">AVG. COMPLETION</div><div class="metric">${rangeAverage(valid)}%</div></div><div class="card statbox"><div class="metric-label">CHECK-INS</div><div class="metric">${valid.reduce((n, d) => n + completed(key(d)), 0)}</div></div><div class="card statbox"><div class="metric-label">FULL DAYS</div><div class="metric">${valid.filter(d => percent(key(d)) === 100).length}</div></div><div class="card statbox"><div class="metric-label">ROUTINES</div><div class="metric">${state.habits.length}</div></div></section>`;
+  html += `<div class="card"><div class="section-head"><h3>Routine history</h3><small>Done · Skipped · Not logged</small></div>${state.habits.length ? `<div class="month-grid"><table class="month-table"><thead><tr><th>ROUTINE</th>${days.map(d => `<th>${d.getDate()}<br>${fmt(d, { weekday: 'narrow' })}</th>`).join('')}</tr></thead><tbody>${state.habits.map(h => `<tr><td><span class="habit-label">${esc(h.name)}</span></td>${days.map(d => { const dk = key(d), st = dayStatus(h.id, dk), mark = st === 'done' ? '✓' : st === 'skipped' ? '–' : ''; return `<td><button class="dot ${st} ${dk === todayKey() ? 'today' : ''}" data-check="${esc(h.id)}" data-day="${dk}" ${dk > todayKey() ? 'disabled' : ''} title="${dk} · ${st}" aria-label="${esc(h.name)} on ${dk}: ${st}">${mark}</button></td>`; }).join('')}</tr>`).join('')}</tbody></table></div>` : '<div class="week-empty">Add a routine to start a history.</div>'}</div>`;
+  $('#main').innerHTML = html;
+}
+function renderAchievements() { let html = head('', 'Achievements', ''); html += `<div class="card">${ACH.map(a => `<div class="badgeitem ${a[4]() ? '' : 'locked'}"><div class="badgeicon">${a[3]}</div><div><strong>${a[1]}</strong><small>${a[2]}</small></div><div style="margin-left:auto;font-size:11px;color:var(--muted)">${a[4]() ? 'Unlocked' : 'In progress'}</div></div>`).join('')}</div>`; $('#main').innerHTML = html; }
+function renderSettings() {
+  let html = head('', 'Settings', '');
+  html += `<div class="card"><div class="section-head"><h3>Appearance</h3></div><div class="settings-row"><div><strong>Dark appearance</strong></div><button class="toggle ${state.theme === 'dark' ? 'on' : ''}" id="themeToggle" aria-label="Toggle dark theme"></button></div></div>`;
+  html += `<div class="card" style="margin-top:12px"><div class="section-head"><h3>Your data</h3></div><div class="settings-row"><div><strong>Export backup</strong><small>Habits, tasks, and history</small></div><button class="ghost" id="exportBtn">Export JSON</button></div><div class="settings-row"><div><strong>Import backup</strong></div><button class="ghost" id="importBtn">Choose file</button></div><div class="settings-row"><div><strong>Reset data</strong></div><button class="ghost" id="resetBtn" style="color:var(--red)">Reset</button></div><p class="metric-foot">Saved in this browser on this device.</p></div>`;
+  $('#main').innerHTML = html;
+}
+function openTaskModal(id = null) {
+  editingTaskId = id;
+  const task = id ? taskById(id) : null;
+  $('#taskModalTitle').textContent = task ? 'Edit task' : 'Quick add task';
+  $('#taskTitle').value = task?.title || '';
+  $('#taskDate').value = task?.date || todayKey();
+  $('#taskEstimate').value = String(task?.estimate || 25);
+  $('#deleteTask').style.display = task ? 'block' : 'none';
+  $('#taskModalBack').classList.add('open');
+  $('#taskTitle').focus();
+}
+function closeTaskModal() { $('#taskModalBack').classList.remove('open'); editingTaskId = null; }
+function taskSubmit(e) {
+  e.preventDefault();
+  const title = $('#taskTitle').value.trim(), date = $('#taskDate').value, estimate = Number($('#taskEstimate').value);
+  if (!title || !date) return;
+  if (editingTaskId) Object.assign(taskById(editingTaskId), { title, date, estimate });
+  else state.tasks.push({ id: uid(), title, date, estimate, done: false, focusMinutes: 0 });
+  const changed = !!editingTaskId;
+  save(); closeTaskModal(); render(); toast(changed ? 'Task updated' : 'Task added');
+}
+function deleteCurrentTask() {
+  if (!editingTaskId) return;
+  state.tasks = state.tasks.filter(t => t.id !== editingTaskId);
+  if (state.focus?.taskId === editingTaskId) stopFocus();
+  save(); closeTaskModal(); render(); toast('Task deleted');
+}
+function formatSeconds(value) { const s = Math.max(0, value | 0); return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; }
+function focusSeconds() { const f = state.focus; return !f ? 0 : f.status === 'paused' ? f.remainingSec : Math.max(0, Math.ceil((f.endsAt - Date.now()) / 1000)); }
+function updateFocusUI() {
+  const f = state.focus, clock = $('#focusClock'), pill = $('#focusStatus'), pillClock = $('#focusStatusClock');
+  if (clock) clock.textContent = formatSeconds(f ? focusSeconds() : 25 * 60);
+  if (pill) pill.classList.toggle('visible', !!f);
+  if (pillClock) pillClock.textContent = formatSeconds(focusSeconds());
+  if (f && f.status === 'running' && !focusInterval) focusInterval = setInterval(tickFocus, 1000);
+  if ((!f || f.status !== 'running') && focusInterval) { clearInterval(focusInterval); focusInterval = null; }
+}
+function tickFocus() {
+  const f = state.focus;
+  if (!f) { updateFocusUI(); return; }
+  const left = focusSeconds();
+  if ($('#focusClock')) $('#focusClock').textContent = formatSeconds(left);
+  if ($('#focusStatusClock')) $('#focusStatusClock').textContent = formatSeconds(left);
+  if (left <= 0) {
+    const task = taskById(f.taskId);
+    if (task) task.focusMinutes = (task.focusMinutes || 0) + (f.durationMin || 25);
+    state.focus = null; save(); updateFocusUI(); render(); toast('Focus session complete. Take a short break.');
+  }
+}
+function startFocus(taskId) {
+  const task = taskById(taskId || $('#focusTaskSelect')?.value);
+  if (!task) { toast('Add a task before starting focus'); return; }
+  if (state.focus) { toast('Pause or stop the current session first'); return; }
+  const duration = Number(task.estimate) || 25;
+  state.focus = { taskId: task.id, durationMin: duration, status: 'running', endsAt: Date.now() + duration * 60000, remainingSec: duration * 60 };
+  save(); page = 'week'; render(); toast('Focus started: ' + task.title);
+}
+function toggleFocus() {
+  const f = state.focus; if (!f) return;
+  if (f.status === 'running') { f.remainingSec = focusSeconds(); f.status = 'paused'; }
+  else { f.endsAt = Date.now() + f.remainingSec * 1000; f.status = 'running'; }
+  save(); renderWeek(); updateFocusUI();
+}
+function stopFocus() { state.focus = null; save(); updateFocusUI(); }
+
+// Small task modal lets the same quick-add action work from every screen.
+document.body.insertAdjacentHTML('beforeend', `<div class="modal-back" id="taskModalBack"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="taskModalTitle"><div class="modal-head"><h2 id="taskModalTitle">Quick add task</h2><button class="iconbtn" type="button" id="closeTaskModal" aria-label="Close">×</button></div><form id="taskForm"><div class="formgrid"><div class="field full"><label for="taskTitle">TASK</label><input id="taskTitle" maxlength="100" placeholder="What needs doing?" required></div><div class="field"><label for="taskDate">PLAN FOR</label><input id="taskDate" type="date" required></div><div class="field"><label for="taskEstimate">FOCUS LENGTH</label><select id="taskEstimate"><option value="15">15 minutes</option><option value="25" selected>25 minutes</option><option value="45">45 minutes</option><option value="60">60 minutes</option></select></div></div><div class="modal-actions"><button type="button" class="ghost" id="deleteTask" style="display:none">Delete task</button><div style="display:flex;gap:8px;margin-left:auto"><button type="button" class="ghost" id="cancelTaskModal">Cancel</button><button class="primary" type="submit">Save task</button></div></div></form></div></div>`);
+$('#taskForm').addEventListener('submit', taskSubmit);
+$('#closeTaskModal').addEventListener('click', closeTaskModal);
+$('#cancelTaskModal').addEventListener('click', closeTaskModal);
+$('#taskModalBack').addEventListener('click', e => { if (e.target.id === 'taskModalBack') closeTaskModal(); });
+$('#deleteTask').addEventListener('click', deleteCurrentTask);
+$('#openQuickAdd').addEventListener('click', () => openTaskModal());
+$('#focusStatus').addEventListener('click', () => { page = 'week'; render(); });
+$('#main').addEventListener('submit', e => {
+  if (e.target.id !== 'weekQuickAdd') return;
+  e.preventDefault();
+  const title = $('#weekTaskTitle').value.trim(), date = $('#weekTaskDate').value;
+  if (!title || !date) return;
+  state.tasks.push({ id: uid(), title, date, estimate: 25, done: false, focusMinutes: 0 });
+  save(); render(); toast('Task added to your week');
+});
+$('#main').addEventListener('click', e => {
+  const completedTask = e.target.closest('[data-task-done]');
+  if (completedTask) { const task = taskById(completedTask.dataset.taskDone); if (task) { task.done = completedTask.checked; save(); render(); toast(task.done ? 'Task complete' : 'Task reopened'); } return; }
+  const focusTask = e.target.closest('[data-focus-task]'); if (focusTask) { startFocus(focusTask.dataset.focusTask); return; }
+  const editTask = e.target.closest('[data-edit-task]'); if (editTask) { openTaskModal(editTask.dataset.editTask); return; }
+  if (e.target.closest('#openQuickAddInline')) { openTaskModal(); return; }
+  if (e.target.closest('#focusStart')) { startFocus($('#focusTaskSelect')?.value); return; }
+  if (e.target.closest('#focusToggle')) { toggleFocus(); return; }
+  if (e.target.closest('#focusStop')) { stopFocus(); render(); return; }
+  const shift = e.target.closest('[data-week-shift]');
+  if (shift) { const n = Number(shift.dataset.weekShift); weekCursor = n === 0 ? fromKey(todayKey()) : addDays(mondayOf(weekCursor), n * 7); render(); return; }
+});
+document.addEventListener('keydown', e => {
+  if ((e.key === 'n' || e.key === 'N') && !e.ctrlKey && !e.metaKey && !e.altKey && !['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName)) { e.preventDefault(); openTaskModal(); }
+  if (e.key === 'Escape') closeTaskModal();
+});
+if (state.focus?.status === 'running' && focusSeconds() <= 0) tickFocus();
+render();updateFocusUI();
 </script>
 </body>
 </html>
+
