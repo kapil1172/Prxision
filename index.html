@@ -683,7 +683,7 @@ function applyPalette(id) {
   document.documentElement.dataset.palette = state.palette;
   document.documentElement.dataset.font = state.fontPreset;
   save();
-  document.querySelectorAll('[data-palette]').forEach(function(b){const selected=b.dataset.palette===id;b.classList.toggle('selected',selected);b.setAttribute('aria-pressed',String(selected))});
+  document.querySelectorAll('.theme-option[data-palette]').forEach(function(b){const selected=b.dataset.palette===id;b.classList.toggle('selected',selected);b.setAttribute('aria-pressed',String(selected))});
   const select = $('#fontPresetSelect'); if (select) select.value = state.fontPreset;
 }
 function applyFont(id) {
@@ -743,7 +743,7 @@ function taskSubmit(e) {
   save();closeTaskModal();render();toast(changed?'Task updated':'Task added');
 }
 document.addEventListener('click',function(e){
-  const palette=e.target.closest('[data-palette]');
+  const palette=e.target.closest('.theme-option[data-palette]');
   if(palette){e.preventDefault();e.stopImmediatePropagation();applyPalette(palette.dataset.palette);return}
   const add=e.target.closest('#openFocusTask');
   if(add){e.preventDefault();e.stopImmediatePropagation();openTaskModal()}
