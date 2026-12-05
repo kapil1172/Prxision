@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#171514">
-<title>Prxision — Plan your week</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Lora:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Source+Sans+3:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>Prxision — Plan your week</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Lora:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Source+Sans+3:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 
 :root{
@@ -156,12 +156,42 @@ body{background:var(--bg);transition:background .22s,color .22s}
 .card,.habit,.progress-card,.modal{background:var(--panel);border-color:var(--line);box-shadow:var(--shadow)}
 .habit:hover,.card:hover{transform:none;box-shadow:var(--shadow)}
 .progress-card{background:var(--panel)}
+/* Motion and responsive history refinements */
+#main *,#main *::before,#main *::after{animation:none!important}
+.brand-home{gap:0}.brandname{font-family:var(--font-ui);font-size:19px;font-weight:650;letter-spacing:-.35px}.logo{display:none!important}
+:root[data-theme="dark"][data-palette="linear-slate"]{--bg:#141519;--panel:#1c1d23;--panel2:#25262e;--line:#363741;--text:#f1f1f4;--muted:#a0a1ac;--soft:#d0d0d7;--accent:#9296ef;--accent2:#777bd2;--green:#8eb8a1;--red:#df8780;--amber:#d5b278;--shadow:0 14px 32px #07070a55;--surface-glow:#9296ef0b;--on-accent:#181923}
+:root[data-theme="light"][data-palette="linear-slate"]{--bg:#f4f4f7;--panel:#fff;--panel2:#e9e9ef;--line:#dddde6;--text:#23232b;--muted:#72727e;--soft:#4c4c59;--accent:#656bd0;--accent2:#555ab9;--green:#49775d;--red:#b64947;--amber:#8c6b35;--shadow:0 10px 26px #2222360d;--surface-glow:#656bd008;--on-accent:#fff}
+:root[data-theme="dark"][data-palette="notion-paper"]{--bg:#211f1c;--panel:#2b2925;--panel2:#36332e;--line:#49463f;--text:#f1eee8;--muted:#aaa59b;--soft:#d7d2c8;--accent:#85a9d1;--accent2:#6d91ba;--green:#8fb59b;--red:#df8b80;--amber:#d8b77b;--shadow:0 12px 30px #11100e88;--surface-glow:#85a9d109;--on-accent:#17202a}
+:root[data-theme="light"][data-palette="notion-paper"]{--bg:#f6f5f1;--panel:#fffefa;--panel2:#efeee9;--line:#e1dfd8;--text:#282723;--muted:#77756d;--soft:#4e4c45;--accent:#4979b3;--accent2:#3e689c;--green:#4d7956;--red:#b54d48;--amber:#94723a;--shadow:0 10px 26px #201e180d;--surface-glow:#4979b308;--on-accent:#fff}
+:root[data-theme="dark"][data-palette="things-warm"]{--bg:#201e1b;--panel:#292622;--panel2:#34302b;--line:#49433b;--text:#f4eee4;--muted:#b1a79a;--soft:#dbd0c1;--accent:#84acd1;--accent2:#6590b9;--green:#91b59a;--red:#dc877b;--amber:#dbb471;--shadow:0 12px 30px #100e0b88;--surface-glow:#84acd10a;--on-accent:#14202b}
+:root[data-theme="light"][data-palette="things-warm"]{--bg:#f2eee7;--panel:#fffdf8;--panel2:#ebe5dc;--line:#ded7cc;--text:#2c2924;--muted:#797168;--soft:#504940;--accent:#4c7da8;--accent2:#3d688f;--green:#527858;--red:#b55449;--amber:#966f37;--shadow:0 10px 26px #2b24190e;--surface-glow:#4c7da808;--on-accent:#fff}
+:root[data-theme="dark"][data-palette="calm-dusk"]{--bg:#111923;--panel:#18232e;--panel2:#22313d;--line:#354754;--text:#ebf1f1;--muted:#9eafb2;--soft:#cbd8d9;--accent:#8bbdb5;--accent2:#6ca59d;--green:#8fc1a4;--red:#dc8c82;--amber:#d3b578;--shadow:0 14px 34px #060a0f77;--surface-glow:#8bbdb50b;--on-accent:#14201f}
+:root[data-theme="light"][data-palette="calm-dusk"]{--bg:#eef3f2;--panel:#fbfdfc;--panel2:#e3ecea;--line:#d4e0de;--text:#22302f;--muted:#687a79;--soft:#475857;--accent:#477f7b;--accent2:#386d69;--green:#4f7f5f;--red:#b8544c;--amber:#92713b;--shadow:0 10px 26px #1c34320b;--surface-glow:#477f7b08;--on-accent:#fff}
+:root[data-font="inter"]{--font-display:"Inter","Segoe UI",sans-serif;--font-ui:"Inter","Segoe UI",sans-serif}
+.primary{color:var(--on-accent,#201a17)!important}
+.month-history-mobile{display:none}
+.month-mobile-habit{padding:13px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.month-mobile-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:11px}
+.month-mobile-head strong{font-size:13px}.month-mobile-head small{color:var(--muted);font-size:10px}
+.month-week-labels,.month-mobile-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.month-week-labels{margin-bottom:5px;color:var(--muted);font-size:9px;font-weight:600}
+.month-mobile-day{width:100%;aspect-ratio:1;min-height:34px;padding:2px;display:grid;place-items:center;gap:1px;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--muted)}
+.month-mobile-day .day-number{font-size:10px;line-height:1}.month-mobile-day .day-state{font-size:11px;font-weight:700;line-height:1}
+.month-mobile-day.done{background:color-mix(in srgb,var(--green) 17%,var(--panel));color:var(--green)}
+.month-mobile-day.skipped,.month-mobile-day.missed{background:color-mix(in srgb,var(--amber) 14%,var(--panel));color:var(--amber)}
+.month-mobile-day.today{outline:1px solid var(--accent)}
+.month-mobile-day:disabled{opacity:.65}
+.focus-quick-add{margin:24px auto 0;display:flex;justify-content:center}
+.focus-round-count{margin:9px auto 0;color:var(--muted);font-size:11px}
+.focus-task-add{border:0;background:transparent;color:var(--accent);padding:3px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.font-setting select{cursor:pointer;min-height:42px}
+@media(max-width:700px){.month-grid-desktop{display:none!important}.month-history-mobile{display:grid;gap:9px}.month-mobile-day{min-height:38px;border-radius:9px}}
 </style>
 </head>
 <body>
 <div class="app">
 <header class="top">
-  <a class="brand-home" href="#today" id="brandHome" aria-label="Prxision — Today"><div class="logo">P</div><div class="brandname">Prxision</div></a>
+  <a class="brand-home" href="#today" id="brandHome" aria-label="Prxision — Today"><div class="brandname">Prxision</div></a>
   <div class="topright"><button class="iconbtn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme">☼</button><button class="iconbtn" id="settingsShortcut" title="Settings" aria-label="Settings">⚙</button></div>
 </header>
 <div class="layout">
@@ -281,17 +311,18 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
 // Prxision planner upgrade. Declared after the original functions so these
 // focused implementations replace the earlier habit-only views.
 state.version = 5;
-const paletteIds = ['deep-ink-sky','graphite-amber','midnight-coral','forest-mint','plum-rose','paper-ink'];
+const paletteIds = ['deep-ink-sky','midnight-coral','linear-slate','notion-paper','things-warm','calm-dusk'];
 if (!paletteIds.includes(state.palette)) state.palette = 'midnight-coral';
 const fontPresets = {
   fraunces:{label:'Fraunces + DM Sans'},
+  manrope:{label:'Manrope + DM Sans'},
+  inter:{label:'Inter'},
   newsreader:{label:'Newsreader + IBM Plex Sans'},
   lora:{label:'Lora + Source Sans 3'},
-  manrope:{label:'Manrope + DM Sans'},
   space:{label:'Space Grotesk + DM Sans'},
   plex:{label:'IBM Plex Sans'}
 };
-const defaultFonts = {'deep-ink-sky':'manrope','graphite-amber':'plex','midnight-coral':'fraunces','forest-mint':'lora','plum-rose':'newsreader','paper-ink':'newsreader'};
+const defaultFonts = {'deep-ink-sky':'manrope','midnight-coral':'fraunces','linear-slate':'inter','notion-paper':'inter','things-warm':'manrope','calm-dusk':'newsreader'};
 if (!fontPresets[state.fontPreset]) state.fontPreset = defaultFonts[state.palette];
 state.tasks = Array.isArray(state.tasks) ? state.tasks : [];
 state.focus = state.focus && typeof state.focus === 'object' ? state.focus : {};
@@ -457,7 +488,7 @@ function renderSettings() {
       '<span class="theme-swatch" style="--swatch-bg:' + t[4] + ';--swatch-accent:' + t[5] + '"><i></i><i></i><i></i></span>' +
       '<strong>' + t[1] + '</strong><small>' + t[2] + '</small><em>' + t[3] + '</em></button>';
   }).join('') + '</div>';
-  html += '<label class="font-setting" for="fontPresetSelect"><span><strong>Typeface</strong></span><select id="fontPresetSelect">';
+  html += '<label class="font-setting" for="fontPresetSelect"><span><strong>Font</strong></span><select id="fontPresetSelect">';
   Object.entries(fontPresets).forEach(function(pair) {
     html += '<option value="' + pair[0] + '" ' + (state.fontPreset === pair[0] ? 'selected' : '') + '>' + pair[1].label + '</option>';
   });
@@ -557,7 +588,7 @@ $('#main').addEventListener('submit', e => {
 });
 $('#main').addEventListener('click', e => {
   const completedTask = e.target.closest('[data-task-done]');
-  if (completedTask) { const task = taskById(completedTask.dataset.taskDone); if (task) { task.done = completedTask.checked; save(); render(); toast(task.done ? 'Task complete' : 'Task reopened'); } return; }
+  if (completedTask) return;
   const editTask = e.target.closest('[data-edit-task]'); if (editTask) { openTaskModal(editTask.dataset.editTask); return; }
   if (e.target.closest('#openQuickAddInline')) { openTaskModal(); return; }
   if (e.target.closest('#focusStart')) { startFocus($('#focusTaskSelect')?.value); return; }
@@ -572,21 +603,162 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape') closeTaskModal();
 });
 document.addEventListener('change', function(e) {
-  if (e.target.id === 'fontPresetSelect') {
-    state.fontPreset = e.target.value;
-    save();
-    render();
-  }
+  if (e.target.id === 'fontPresetSelect') { state.fontPreset = e.target.value; document.documentElement.dataset.font = state.fontPreset; save(); }
 });
-$('#main').addEventListener('click', function(e) {
-  const paletteChoice = e.target.closest('[data-palette]');
-  if (!paletteChoice) return;
-  state.palette = paletteChoice.dataset.palette;
-  state.fontPreset = defaultFonts[state.palette];
-  save();
-  render();
-});
+
 if (state.focus?.status === 'running' && focusSeconds() <= 0) tickFocus();
+function setStatus(hid, k) {
+  if (k > todayKey() || !activeHabitsOn(k).some(h => h.id === hid)) return;
+  state.log[k] ??= {};
+  const old = state.log[k][hid];
+  if (old === 1) state.log[k][hid] = -1;
+  else if (old === -1) delete state.log[k][hid];
+  else state.log[k][hid] = 1;
+  if (!Object.keys(state.log[k]).length) delete state.log[k];
+  save(); checkAchievements();
+  const status = dayStatus(hid, k), habit = state.habits.find(h => h.id === hid);
+  document.querySelectorAll('[data-check]').forEach(function(button) {
+    if (button.dataset.check !== hid || (button.dataset.day || todayKey()) !== k) return;
+    button.classList.toggle('done', status === 'done');
+    button.classList.toggle('skipped', status === 'skipped');
+    button.classList.toggle('missed', status === 'missed');
+    button.textContent = button.classList.contains('check') ? (status === 'done' ? '✓' : status === 'missed' ? '×' : '') : (status === 'done' ? '✓' : status === 'skipped' ? '–' : '');
+    const label = status === 'done' ? 'Completed' : status === 'skipped' ? 'Skipped' : status === 'missed' ? 'Not completed' : status === 'pending' ? 'To do' : 'Not logged';
+    button.title = label;
+    button.setAttribute('aria-label', button.classList.contains('check') ? 'Change ' + (habit?.name || 'routine') + ' status; currently ' + status : (habit?.name || 'Routine') + ' on ' + k + ': ' + label);
+    if (button.classList.contains('check') && button.nextElementSibling?.classList.contains('status')) button.nextElementSibling.textContent = label === 'Completed' ? 'Done' : label === 'Not completed' ? 'Not done' : label;
+  });
+  if (page === 'today' && k === todayKey()) {
+    const done = completed(k), pct = percent(k), pctNode = document.querySelector('#main .ring strong');
+    if (pctNode) pctNode.textContent = pct + '%';
+    const count = document.querySelector('#main .progress-count');
+    if (count?.firstChild) count.firstChild.nodeValue = String(done);
+    const ring = document.querySelector('#main .progress-value');
+    if (ring) ring.style.strokeDashoffset = String(2 * Math.PI * 43 * (1 - pct / 100));
+    const streakNode = document.querySelector('#main .streak-pill strong');
+    if (streakNode) streakNode.textContent = String(currentStreak());
+  }
+  if (page === 'month') updateMonthSummary();
+  toast(old === 1 ? 'Marked skipped' : old === -1 ? 'Check-in cleared' : 'Routine completed');
+}
+function updateMonthSummary() {
+  const y = monthCursor.getFullYear(), m = monthCursor.getMonth(), dim = new Date(y, m + 1, 0).getDate();
+  const days = Array.from({length:dim},function(_,i){return new Date(y,m,i+1)}).filter(function(d){return key(d)<=todayKey()&&activeHabitsOn(key(d)).length});
+  const values = [rangeAverage(days)+'%',days.reduce(function(n,d){return n+completed(key(d))},0),days.filter(function(d){return activeHabitsOn(key(d)).length&&percent(key(d))===100}).length,state.habits.length];
+  document.querySelectorAll('#main .stats-grid .metric').forEach(function(node,i){if(values[i]!==undefined)node.textContent=values[i]});
+}
+function render() {
+  document.documentElement.dataset.theme = state.theme;
+  document.documentElement.dataset.palette = state.palette;
+  document.documentElement.dataset.font = state.fontPreset;
+  $('#themeBtn').textContent = state.theme === 'dark' ? '☼' : '☾';
+  $('#themeBtn').setAttribute('aria-label', state.theme === 'dark' ? 'Switch to light appearance' : 'Switch to dark appearance');
+  $('#nav').querySelectorAll('button').forEach(function(b){b.classList.toggle('active',b.dataset.page===page)});
+  ({today:renderToday,week:renderWeek,focus:renderFocus,month:renderMonth,insights:renderInsights,achievements:renderAchievements,settings:renderSettings}[page]||renderToday)();
+  updateFocusUI();
+}
+function renderSettings() {
+  let html = head('', 'Settings', '');
+  html += '<section class="card theme-settings"><div class="section-head"><h3>Appearance</h3></div>';
+  html += '<div class="settings-row"><div><strong>Dark appearance</strong></div><button class="toggle '+(state.theme==='dark'?'on':'')+'" id="themeToggle" aria-label="Toggle dark appearance"></button></div>';
+  const themes = [
+    ['deep-ink-sky','Deep ink','Sky blue','Manrope + DM Sans','#101820','#8cc7df'],
+    ['midnight-coral','Midnight','Soft coral','Fraunces + DM Sans','#171514','#eb9079'],
+    ['linear-slate','Linear','Slate violet','Inter','#141519','#9296ef'],
+    ['notion-paper','Notion','Paper blue','Inter','#f6f5f1','#4979b3'],
+    ['things-warm','Things','Warm blue','Manrope + DM Sans','#f2eee7','#4c7da8'],
+    ['calm-dusk','Calm','Dusk teal','Newsreader + IBM Plex Sans','#111923','#8bbdb5']
+  ];
+  html += '<div class="theme-grid">'+themes.map(function(t){return '<button type="button" class="theme-option '+(state.palette===t[0]?'selected':'')+'" data-palette="'+t[0]+'" aria-pressed="'+(state.palette===t[0])+'"><span class="theme-swatch" style="--swatch-bg:'+t[4]+';--swatch-accent:'+t[5]+'"><i></i><i></i><i></i></span><strong>'+t[1]+'</strong><small>'+t[2]+'</small><em>'+t[3]+'</em></button>'}).join('')+'</div>';
+  html += '<label class="font-setting" for="fontPresetSelect"><span><strong>Font</strong></span><select id="fontPresetSelect" aria-label="Choose app font">';
+  Object.entries(fontPresets).forEach(function(p){html+='<option value="'+p[0]+'" '+(state.fontPreset===p[0]?'selected':'')+'>'+p[1].label+'</option>'});
+  html += '</select></label></section>';
+  html += '<div class="card" style="margin-top:12px"><div class="section-head"><h3>Your data</h3></div><div class="settings-row"><div><strong>Export backup</strong><small>Habits, tasks, and history</small></div><button class="ghost" id="exportBtn">Export JSON</button></div><div class="settings-row"><div><strong>Import backup</strong></div><button class="ghost" id="importBtn">Choose file</button></div><div class="settings-row"><div><strong>Reset data</strong></div><button class="ghost" id="resetBtn" style="color:var(--red)">Reset</button></div></div>';
+  $('#main').innerHTML = html;
+}
+function applyPalette(id) {
+  if (!paletteIds.includes(id)) return;
+  state.palette = id;
+  state.fontPreset = defaultFonts[id] || 'inter';
+  document.documentElement.dataset.palette = state.palette;
+  document.documentElement.dataset.font = state.fontPreset;
+  save();
+  document.querySelectorAll('[data-palette]').forEach(function(b){const selected=b.dataset.palette===id;b.classList.toggle('selected',selected);b.setAttribute('aria-pressed',String(selected))});
+  const select = $('#fontPresetSelect'); if (select) select.value = state.fontPreset;
+}
+function applyFont(id) {
+  if (!fontPresets[id]) return;
+  state.fontPreset = id;
+  document.documentElement.dataset.font = id;
+  save();
+}
+function renderMonth() {
+  const y=monthCursor.getFullYear(),m=monthCursor.getMonth(),dim=new Date(y,m+1,0).getDate();
+  const days=Array.from({length:dim},function(_,i){return new Date(y,m,i+1)});
+  const valid=days.filter(function(d){return key(d)<=todayKey()&&activeHabitsOn(key(d)).length});
+  let html=head('','Month','',dateNav(fmt(monthCursor,{month:'long',year:'numeric'}),'month'));
+  html+='<section class="grid stats-grid"><div class="card statbox"><div class="metric-label">AVG. COMPLETION</div><div class="metric">'+rangeAverage(valid)+'%</div></div><div class="card statbox"><div class="metric-label">CHECK-INS</div><div class="metric">'+valid.reduce(function(n,d){return n+completed(key(d))},0)+'</div></div><div class="card statbox"><div class="metric-label">FULL DAYS</div><div class="metric">'+valid.filter(function(d){return activeHabitsOn(key(d)).length&&percent(key(d))===100}).length+'</div></div><div class="card statbox"><div class="metric-label">ROUTINES</div><div class="metric">'+state.habits.length+'</div></div></section>';
+  html+='<div class="card"><div class="section-head"><h3>Routine history</h3><small>Done · Skipped · Not logged</small></div>';
+  if(!state.habits.length) html+='<div class="week-empty">Add a routine to start a history.</div>';
+  else {
+    html+='<div class="month-grid month-grid-desktop"><table class="month-table"><thead><tr><th>ROUTINE</th>'+days.map(function(d){return '<th>'+d.getDate()+'<br>'+fmt(d,{weekday:'narrow'})+'</th>'}).join('')+'</tr></thead><tbody>';
+    html+=state.habits.map(function(h){return '<tr><td><span class="habit-label">'+esc(h.name)+'</span></td>'+days.map(function(d){const dk=key(d),st=dayStatus(h.id,dk),mark=st==='done'?'✓':st==='skipped'?'–':'';return '<td><button class="dot '+st+' '+(dk===todayKey()?'today':'')+'" data-check="'+esc(h.id)+'" data-day="'+dk+'" '+(dk>todayKey()?'disabled':'')+' title="'+dk+' · '+st+'" aria-label="'+esc(h.name)+' on '+dk+': '+st+'">'+mark+'</button></td>'}).join('')+'</tr>'}).join('');
+    html+='</tbody></table></div>';
+    html+='<div class="month-history-mobile">'+state.habits.map(function(h){
+      const daysHtml=days.map(function(d){const dk=key(d),st=dayStatus(h.id,dk),mark=st==='done'?'✓':st==='skipped'?'–':st==='missed'?'×':'·';return '<button class="month-mobile-day '+st+' '+(dk===todayKey()?'today':'')+'" data-check="'+esc(h.id)+'" data-day="'+dk+'" '+(dk>todayKey()?'disabled':'')+' aria-label="'+esc(h.name)+' on '+fmt(d,{month:'long',day:'numeric'})+': '+st+'"><span class="day-number">'+d.getDate()+'</span><span class="day-state">'+mark+'</span></button>'}).join('');
+      const count=days.filter(function(d){return dayStatus(h.id,key(d))==='done'}).length;
+      return '<section class="month-mobile-habit"><div class="month-mobile-head"><strong>'+esc(h.name)+'</strong><small>'+count+' of '+days.length+' days complete</small></div><div class="month-week-labels"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div><div class="month-mobile-days">'+Array.from({length:(new Date(y,m,1).getDay()+6)%7},function(){return '<span></span>'}).join('')+daysHtml+'</div></section>';
+    }).join('')+'</div>';
+  }
+  html+='</div>'; $('#main').innerHTML=html;
+}
+function renderFocus() {
+  const f=state.focus,available=state.tasks.filter(function(t){return !t.done}).sort(function(a,b){return a.date.localeCompare(b.date)});
+  const selected=taskById(f.taskId),phase=f.phase==='short-break'?'Short break':f.phase==='long-break'?'Long break':'Focus round';
+  const quote=focusQuotes[(f.completedSessions||0)%focusQuotes.length],running=f.status==='running',paused=f.status==='paused',onBreak=f.phase!=='focus';
+  let html=head('','Focus','');
+  html+='<section class="focus-screen" aria-label="Pomodoro timer"><p class="focus-quote">“'+esc(quote)+'”</p><div class="focus-mode">POMODORO <span>·</span> '+phase.toUpperCase()+' · '+(f.phase==='long-break'?'15':f.phase==='short-break'?'5':'25')+' MIN</div>';
+  html+='<div class="focus-clock-large" id="focusClock" aria-live="off">'+formatSeconds(f.status==='idle'?1500:focusSeconds())+'</div><div class="focus-task-label">'+(onBreak?'Take a short reset.':selected?'Working on: '+esc(selected.title):'Add a task, then start your first round.')+'</div>';
+  html+='<div class="focus-actions-large">'+(running?'<button class="primary" id="focusToggle">Pause</button>':paused?'<button class="primary" id="focusToggle">Resume</button>':onBreak?'<button class="primary" id="focusStartBreak">Start '+phase.toLowerCase()+'</button><button class="ghost" id="focusSkipBreak">Skip break</button>':'<button class="primary" id="focusStart" '+(available.length?'':'disabled')+'>Start focus</button>')+'<button class="ghost" id="focusReset">Reset</button></div>';
+  html+='<div class="focus-round-count">'+(f.completedSessions||0)+' rounds completed · long break after round 4</div><div class="focus-task-pick"><label for="focusTaskSelect">TASK</label><select id="focusTaskSelect" '+(running||paused?'disabled':'')+'>'+available.map(function(t){return '<option value="'+esc(t.id)+'" '+(t.id===f.taskId?'selected':'')+'>'+esc(t.title)+'</option>'}).join('')+(available.length?'':'<option value="">No open tasks</option>')+'</select></div>';
+  if(!available.length&&!running&&!paused) html+='<div class="focus-quick-add"><button type="button" class="focus-task-add" id="openFocusTask">＋ Add a task</button></div>';
+  $('#main').innerHTML=html;
+}
+function startFocus(taskId) {
+  const task=taskById(taskId||$('#focusTaskSelect')?.value||state.focus.taskId);
+  if(!task||task.done){toast('Add or choose an open task first');return}
+  if(state.focus.status==='running'||state.focus.status==='paused'){toast('Pause or reset this round first');return}
+  Object.assign(state.focus,{taskId:task.id,phase:'focus',durationMin:25,remainingSec:1500,status:'running',endsAt:Date.now()+25*60000});
+  save(); page='focus'; renderFocus(); updateFocusUI(); toast('Focus started: '+task.title);
+}
+function taskSubmit(e) {
+  e.preventDefault();
+  const title=$('#taskTitle').value.trim(),date=$('#taskDate').value,estimate=Number($('#taskEstimate').value);
+  if(!title||!date)return;
+  let created=null;
+  if(editingTaskId) Object.assign(taskById(editingTaskId),{title:title,date:date,estimate:estimate});
+  else {created={id:uid(),title:title,date:date,estimate:estimate,done:false,focusMinutes:0};state.tasks.push(created)}
+  if(page==='focus'&&created&&state.focus.status==='idle')state.focus.taskId=created.id;
+  const changed=!!editingTaskId;
+  save();closeTaskModal();render();toast(changed?'Task updated':'Task added');
+}
+document.addEventListener('click',function(e){
+  const palette=e.target.closest('[data-palette]');
+  if(palette){e.preventDefault();e.stopImmediatePropagation();applyPalette(palette.dataset.palette);return}
+  const add=e.target.closest('#openFocusTask');
+  if(add){e.preventDefault();e.stopImmediatePropagation();openTaskModal()}
+},true);
+document.addEventListener('change',function(e){
+  if(e.target.id==='fontPresetSelect'){e.stopImmediatePropagation();applyFont(e.target.value)}
+},true);
+document.addEventListener('change',function(e){
+  const checkbox=e.target.closest('[data-task-done]'); if(!checkbox)return;
+  const task=taskById(checkbox.dataset.taskDone); if(!task)return;
+  task.done=checkbox.checked; save();
+  const row=checkbox.closest('.task-row'); if(row)row.classList.toggle('done',task.done);
+  checkbox.setAttribute('aria-label','Mark '+task.title+' '+(task.done?'not done':'done'));
+  toast(task.done?'Task complete':'Task reopened');
+},true);
 render();updateFocusUI();
 </script>
 </body>
