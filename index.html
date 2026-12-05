@@ -357,14 +357,7 @@ function activeHabitsOn(k) {
   const weekday = fromKey(k).getDay();
   return state.habits.filter(h => k >= habitStart(h) && (h.daysOfWeek || [0,1,2,3,4,5,6]).includes(weekday));
 }
-function dayStatus(hid, k) {
-  const habit = state.habits.find(h => h.id === hid);
-  if (!habit || !activeHabitsOn(k).some(h => h.id === hid)) return 'inactive';
-  const value = state.log[k]?.[hid];
-  if (value === 1) return 'done';
-  if (value === -1) return 'skipped';
-  return k < todayKey() ? 'unlogged' : 'pending';
-}
+function dayStatus(hid,k){const habit=state.habits.find(h=>h.id===hid);if(!habit||!activeHabitsOn(k).some(h=>h.id===hid))return 'inactive';const value=state.log[k]?.[hid];if(value===1)return 'done';if(value===-1)return k<todayKey()?'unlogged':'pending';return k<todayKey()?'unlogged':'pending'}
 function streak(hid) {
   let d = fromKey(todayKey());
   if (dayStatus(hid, key(d)) !== 'done') d = addDays(d, -1);
@@ -390,19 +383,7 @@ function longest(hid) {
   return best;
 }
 function currentStreak() { return state.habits.length ? Math.max(0, ...state.habits.map(h => streak(h.id))) : 0; }
-function setStatus(hid, k) {
-  if (k > todayKey() || !activeHabitsOn(k).some(h => h.id === hid)) return;
-  state.log[k] ??= {};
-  const old = state.log[k][hid];
-  if (old === 1) state.log[k][hid] = -1;
-  else if (old === -1) delete state.log[k][hid];
-  else state.log[k][hid] = 1;
-  if (!Object.keys(state.log[k]).length) delete state.log[k];
-  save();
-  checkAchievements();
-  render();
-  toast(old === 1 ? 'Marked skipped' : old === -1 ? 'Check-in cleared' : 'Routine completed');
-}
+function setStatus(hid,k){if(k>todayKey()||!activeHabitsOn(k).some(h=>h.id===hid))return;state.log[k]??={};const old=state.log[k][hid];if(old===1)delete state.log[k][hid];else state.log[k][hid]=1;if(!Object.keys(state.log[k]).length)delete state.log[k];save();checkAchievements();const status=dayStatus(hid,k),habit=state.habits.find(h=>h.id===hid);document.querySelectorAll('[data-check]').forEach(function(button){if(button.dataset.check!==hid||(button.dataset.day||todayKey())!==k)return;button.classList.toggle('done',status==='done');button.classList.toggle('skipped',false);button.classList.toggle('missed',false);button.textContent=button.classList.contains('check')?(status==='done'?'✓':''):status==='done'?'✓':'';button.title=status==='done'?'Completed':status==='pending'?'To do':'Not logged';button.setAttribute('aria-label',button.classList.contains('check')?'Change '+(habit?.name||'routine')+' status; currently '+status:(habit?.name||'Routine')+' on '+k+': '+button.title);const label=button.nextElementSibling;if(label?.classList.contains('status'))label.textContent=status==='done'?'Done':status==='pending'?'To do':'Not logged'});if(page==='today'&&k===todayKey()){const done=completed(k),pct=percent(k),p=document.querySelector('#main .ring strong'),count=document.querySelector('#main .progress-count'),ring=document.querySelector('#main .progress-value'),streakNode=document.querySelector('#main .streak-pill strong');if(p)p.textContent=pct+'%';if(count?.firstChild)count.firstChild.nodeValue=String(done);if(ring)ring.style.strokeDashoffset=String(2*Math.PI*43*(1-pct/100));if(streakNode)streakNode.textContent=String(currentStreak())}if(page==='month')updateMonthSummary();toast(old===1?'Check-in cleared':'Routine completed')}
 function syncTodayUI() { render(); }
 function taskById(id) { return state.tasks.find(t => t.id === id); }
 function taskRow(task) {
@@ -467,7 +448,7 @@ function renderMonth() {
   const valid = days.filter(d => key(d) <= todayKey() && activeHabitsOn(key(d)).length);
   let html = head('', 'Month', '', dateNav(fmt(monthCursor, { month: 'long', year: 'numeric' }), 'month'));
   html += `<section class="grid stats-grid"><div class="card statbox"><div class="metric-label">AVG. COMPLETION</div><div class="metric">${rangeAverage(valid)}%</div></div><div class="card statbox"><div class="metric-label">CHECK-INS</div><div class="metric">${valid.reduce((n, d) => n + completed(key(d)), 0)}</div></div><div class="card statbox"><div class="metric-label">FULL DAYS</div><div class="metric">${valid.filter(d => percent(key(d)) === 100).length}</div></div><div class="card statbox"><div class="metric-label">ROUTINES</div><div class="metric">${state.habits.length}</div></div></section>`;
-  html += `<div class="card"><div class="section-head"><h3>Routine history</h3><small>Done · Skipped · Not logged</small></div>${state.habits.length ? `<div class="month-grid"><table class="month-table"><thead><tr><th>ROUTINE</th>${days.map(d => `<th>${d.getDate()}<br>${fmt(d, { weekday: 'narrow' })}</th>`).join('')}</tr></thead><tbody>${state.habits.map(h => `<tr><td><span class="habit-label">${esc(h.name)}</span></td>${days.map(d => { const dk = key(d), st = dayStatus(h.id, dk), mark = st === 'done' ? '✓' : st === 'skipped' ? '–' : ''; return `<td><button class="dot ${st} ${dk === todayKey() ? 'today' : ''}" data-check="${esc(h.id)}" data-day="${dk}" ${dk > todayKey() ? 'disabled' : ''} title="${dk} · ${st}" aria-label="${esc(h.name)} on ${dk}: ${st}">${mark}</button></td>`; }).join('')}</tr>`).join('')}</tbody></table></div>` : '<div class="week-empty">Add a routine to start a history.</div>'}</div>`;
+  html += `<div class="card"><div class="section-head"><h3>Routine history</h3><small>Done · Not logged</small></div>${state.habits.length ? `<div class="month-grid"><table class="month-table"><thead><tr><th>ROUTINE</th>${days.map(d => `<th>${d.getDate()}<br>${fmt(d, { weekday: 'narrow' })}</th>`).join('')}</tr></thead><tbody>${state.habits.map(h => `<tr><td><span class="habit-label">${esc(h.name)}</span></td>${days.map(d => { const dk = key(d), st = dayStatus(h.id, dk), mark = st === 'done' ? '✓' : st === 'skipped' ? '–' : ''; return `<td><button class="dot ${st} ${dk === todayKey() ? 'today' : ''}" data-check="${esc(h.id)}" data-day="${dk}" ${dk > todayKey() ? 'disabled' : ''} title="${dk} · ${st}" aria-label="${esc(h.name)} on ${dk}: ${st}">${mark}</button></td>`; }).join('')}</tr>`).join('')}</tbody></table></div>` : '<div class="week-empty">Add a routine to start a history.</div>'}</div>`;
   $('#main').innerHTML = html;
 }
 function renderAchievements() { let html = head('', 'Achievements', ''); html += `<div class="card">${ACH.map(a => `<div class="badgeitem ${a[4]() ? '' : 'locked'}"><div class="badgeicon">${a[3]}</div><div><strong>${a[1]}</strong><small>${a[2]}</small></div><div style="margin-left:auto;font-size:11px;color:var(--muted)">${a[4]() ? 'Unlocked' : 'In progress'}</div></div>`).join('')}</div>`; $('#main').innerHTML = html; }
@@ -639,7 +620,7 @@ function setStatus(hid, k) {
     if (streakNode) streakNode.textContent = String(currentStreak());
   }
   if (page === 'month') updateMonthSummary();
-  toast(old === 1 ? 'Marked skipped' : old === -1 ? 'Check-in cleared' : 'Routine completed');
+  toast(old === 1 ? 'Check-in cleared' : 'Routine completed');
 }
 function updateMonthSummary() {
   const y = monthCursor.getFullYear(), m = monthCursor.getMonth(), dim = new Date(y, m + 1, 0).getDate();
@@ -698,7 +679,7 @@ function renderMonth() {
   const valid=days.filter(function(d){return key(d)<=todayKey()&&activeHabitsOn(key(d)).length});
   let html=head('','Month','',dateNav(fmt(monthCursor,{month:'long',year:'numeric'}),'month'));
   html+='<section class="grid stats-grid"><div class="card statbox"><div class="metric-label">AVG. COMPLETION</div><div class="metric">'+rangeAverage(valid)+'%</div></div><div class="card statbox"><div class="metric-label">CHECK-INS</div><div class="metric">'+valid.reduce(function(n,d){return n+completed(key(d))},0)+'</div></div><div class="card statbox"><div class="metric-label">FULL DAYS</div><div class="metric">'+valid.filter(function(d){return activeHabitsOn(key(d)).length&&percent(key(d))===100}).length+'</div></div><div class="card statbox"><div class="metric-label">ROUTINES</div><div class="metric">'+state.habits.length+'</div></div></section>';
-  html+='<div class="card"><div class="section-head"><h3>Routine history</h3><small>Done · Skipped · Not logged</small></div>';
+  html+='<div class="card"><div class="section-head"><h3>Routine history</h3><small>Done · Not logged</small></div>';
   if(!state.habits.length) html+='<div class="week-empty">Add a routine to start a history.</div>';
   else {
     html+='<div class="month-grid month-grid-desktop"><table class="month-table"><thead><tr><th>ROUTINE</th>'+days.map(function(d){return '<th>'+d.getDate()+'<br>'+fmt(d,{weekday:'narrow'})+'</th>'}).join('')+'</tr></thead><tbody>';
@@ -775,7 +756,8 @@ document.addEventListener('click',function(e){if(e.target.closest('#focusQuoteBt
 document.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.id==='focusQuoteBtn'){e.preventDefault();e.target.click()}},true);const focusStyle=document.createElement('style');focusStyle.textContent='.focus-mode-switch{display:flex;gap:8px;justify-content:center;margin:14px auto}.focus-mode-switch button,.focus-duration select{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:9px 14px;border-radius:10px}.focus-mode-switch button.active{background:var(--accent);color:#fff}.focus-duration{display:flex;justify-content:center;align-items:center;gap:10px;margin:10px;color:var(--muted)}';document.head.appendChild(focusStyle);
 document.addEventListener('click',function(e){const mode=e.target.closest('[data-focus-mode]');if(mode){e.preventDefault();e.stopImmediatePropagation();if(state.focus.status==='running'||state.focus.status==='paused')return;state.focus.mode=mode.dataset.focusMode;state.focus.phase='focus';state.focus.durationMin=25;state.focus.remainingSec=1500;save();renderFocus();return}if(e.target.closest('#focusStart')){e.preventDefault();e.stopImmediatePropagation();startFocus($('#focusTaskSelect')?.value);return}if(e.target.closest('#focusReset')){e.preventDefault();e.stopImmediatePropagation();stopFocus();state.focus.mode=state.focus.mode||'pomodoro';renderFocus();return}},true);
 document.addEventListener('change',function(e){if(e.target.id==='focusDuration'){state.focus.durationMin=Number(e.target.value);state.focus.remainingSec=state.focus.durationMin*60;save()}},true);
-const previousTickFocus=tickFocus;tickFocus=function(){const f=state.focus;if(f&&f.mode==='timer'&&f.status==='running'&&focusSeconds()<=0){f.status='idle';f.remainingSec=0;f.endsAt=null;save();updateFocusUI();renderFocus();toast('Timer complete');return}previousTickFocus()};render();updateFocusUI();
+const previousTickFocus=tickFocus;tickFocus=function(){const f=state.focus;if(f&&f.mode==='timer'&&f.status==='running'&&focusSeconds()<=0){f.status='idle';f.remainingSec=0;f.endsAt=null;save();updateFocusUI();renderFocus();toast('Timer complete');return}previousTickFocus()};function dayStatus(hid,k){const habit=state.habits.find(h=>h.id===hid);if(!habit||!activeHabitsOn(k).some(h=>h.id===hid))return 'inactive';const v=state.log[k]?.[hid];if(v===1)return 'done';return k<todayKey()?'unlogged':'pending'}
+function setStatus(hid,k){if(k>todayKey()||!activeHabitsOn(k).some(h=>h.id===hid))return;state.log[k]??={};const old=state.log[k][hid];if(old===1)delete state.log[k][hid];else state.log[k][hid]=1;if(!Object.keys(state.log[k]).length)delete state.log[k];save();checkAchievements();const status=dayStatus(hid,k),habit=state.habits.find(h=>h.id===hid);document.querySelectorAll('[data-check]').forEach(function(button){if(button.dataset.check!==hid||(button.dataset.day||todayKey())!==k)return;button.classList.toggle('done',status==='done');button.classList.remove('skipped','missed');button.textContent=button.classList.contains('check')?(status==='done'?'✓':''):status==='done'?'✓':'';button.title=status==='done'?'Completed':status==='pending'?'To do':'Not logged';button.setAttribute('aria-label',button.classList.contains('check')?'Change '+(habit?.name||'routine')+' status; currently '+status:(habit?.name||'Routine')+' on '+k+': '+button.title);const label=button.nextElementSibling;if(label?.classList.contains('status'))label.textContent=status==='done'?'Done':status==='pending'?'To do':'Not logged'});if(page==='today'&&k===todayKey()){const done=completed(k),pct=percent(k),p=document.querySelector('#main .ring strong'),count=document.querySelector('#main .progress-count'),ring=document.querySelector('#main .progress-value'),streakNode=document.querySelector('#main .streak-pill strong');if(p)p.textContent=pct+'%';if(count?.firstChild)count.firstChild.nodeValue=String(done);if(ring)ring.style.strokeDashoffset=String(2*Math.PI*43*(1-pct/100));if(streakNode)streakNode.textContent=String(currentStreak())}if(page==='month')updateMonthSummary();toast(old===1?'Check-in cleared':'Routine completed')}render();updateFocusUI();
 </script>
 </body>
 </html>
