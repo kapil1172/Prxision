@@ -1,0 +1,19 @@
+{
+  "name": "prxision",
+  "version": "1.0.0",
+  "description": "Habit tracking system with Vercel Web Analytics",
+  "private": true,
+  "scripts": {
+    "dev": "python3 -m http.server 8000",
+    "preview": "python3 -m http.server 8000"
+  },
+  "keywords": [
+    "habits",
+    "tracking",
+    "analytics"
+  ],
+  "dependencies": {},
+  "devDependencies": {},
+  "author": "",
+  "license": "MIT"
+}
