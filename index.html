@@ -190,6 +190,88 @@ body{background:var(--bg);transition:background .22s,color .22s}
 .focus-task-add{border:0;background:transparent;color:var(--accent);padding:3px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .font-setting select{cursor:pointer;min-height:42px}
 @media(max-width:700px){.month-grid-desktop{display:none!important}.month-history-mobile{display:grid;gap:9px}.month-mobile-day{min-height:38px;border-radius:9px}}
+
+/* Daily overview refresh */
+.today-kicker,.today-section-eyebrow{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:10px;font-weight:700;letter-spacing:1.45px}
+.today-kicker{margin:4px 0 12px}
+.today-kicker__dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 13%,transparent)}
+.today-head{margin-bottom:25px}
+.today-head h1{font-family:var(--font-display);font-size:clamp(40px,5vw,58px);font-weight:500;letter-spacing:-2.3px}
+.today-head .sub{margin-top:7px;font-size:13px}
+.streak-pill{padding:9px 13px;border-color:var(--line);background:var(--panel);box-shadow:0 5px 18px color-mix(in srgb,var(--text) 5%,transparent)}
+.streak-pill>span:first-child{color:var(--accent)}
+.today-hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(215px,.75fr);align-items:center;gap:28px;min-height:228px;padding:clamp(25px,4vw,42px);border:1px solid color-mix(in srgb,var(--accent) 22%,var(--line));border-radius:24px;background:radial-gradient(ellipse at 90% 10%,color-mix(in srgb,var(--accent) 14%,transparent),transparent 53%),linear-gradient(120deg,var(--panel),color-mix(in srgb,var(--panel2) 68%,var(--panel)));box-shadow:var(--shadow);overflow:hidden;position:relative}
+.today-hero:after{content:"";position:absolute;width:250px;height:250px;border-radius:50%;border:1px solid color-mix(in srgb,var(--accent) 12%,transparent);right:-92px;bottom:-168px;box-shadow:0 0 0 22px color-mix(in srgb,var(--accent) 4%,transparent),0 0 0 46px color-mix(in srgb,var(--accent) 3%,transparent);pointer-events:none}
+.today-hero__copy{position:relative;z-index:1;max-width:520px}
+.today-hero__label{color:var(--accent);font-size:10px;font-weight:700;letter-spacing:1.7px}
+.today-hero h2{margin:13px 0 8px;max-width:490px;font:500 clamp(27px,3.4vw,42px)/1.08 var(--font-display);letter-spacing:-1.1px}
+.today-hero__copy>p{margin:0;color:var(--muted);font-size:14px;line-height:1.65;max-width:410px}
+.today-hero__meta{display:flex;align-items:center;gap:9px;margin-top:21px;color:var(--soft);font-size:12px;font-weight:600}
+.today-hero__meta-icon{width:23px;height:23px;display:grid;place-items:center;border-radius:50%;background:color-mix(in srgb,var(--accent) 13%,var(--panel));color:var(--accent);font-size:12px}
+.today-hero__progress{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:18px;padding:20px;border-radius:19px;background:color-mix(in srgb,var(--panel) 78%,transparent);border:1px solid color-mix(in srgb,var(--line) 75%,transparent)}
+.today-hero__progress .ring{width:84px;height:84px}
+.today-hero__progress .ring strong{font:600 20px var(--font-display)}
+.today-hero__progress .progress-value{stroke:var(--accent)}
+.today-hero__progress .metric-label{letter-spacing:1.1px;font-size:9px}
+.today-hero__progress .progress-count{margin-top:7px;font-size:16px}
+.today-hero__progress .muted-count{font-size:11px}
+.today-section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:35px 0 14px}
+.today-section-head .habit-heading{display:flex;align-items:center;gap:10px;margin:3px 0 0}
+.today-section-head .habit-heading h2{font:500 25px/1.15 var(--font-display);letter-spacing:-.45px}
+.today-count{padding:4px 9px;border:1px solid var(--line);border-radius:99px;color:var(--muted);font-size:10px;font-weight:650;font-variant-numeric:tabular-nums}
+.today-section-head>.primary,.today-section-head>.ghost{padding:10px 14px;border-radius:11px}
+.today-plan-head{margin-top:38px}
+.habit-list{gap:8px}
+.habit{padding:14px 17px;border-radius:15px;box-shadow:0 3px 12px color-mix(in srgb,var(--text) 3%,transparent);transition:transform .2s,border-color .2s,background .2s}
+.habit:hover{transform:translateY(-1px);box-shadow:0 7px 18px color-mix(in srgb,var(--text) 6%,transparent)}
+.habit-color{width:3px;height:34px;border-radius:8px}
+.habit-name{font-size:13px;font-weight:650;letter-spacing:-.1px}
+.habit-meta{margin-top:2px;font-size:11px}
+.check{border-radius:13px}
+.today-empty{display:flex;align-items:center;gap:14px;padding:17px 19px;border:1px solid var(--line);border-radius:16px;background:color-mix(in srgb,var(--panel) 86%,var(--panel2))}
+.today-empty__mark{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:color-mix(in srgb,var(--accent) 10%,var(--panel));color:var(--accent);font-size:23px}
+.today-empty strong{font:600 14px var(--font-display)}
+.today-empty p{margin:3px 0 0;color:var(--muted);font-size:12px}
+@media(max-width:760px){
+ .today-kicker{margin-top:2px}
+ .today-head{margin-bottom:18px}
+ .today-head h1{font-size:38px;letter-spacing:-1.7px}
+ .today-hero{grid-template-columns:1fr;gap:20px;min-height:0;padding:23px 21px;border-radius:20px}
+ .today-hero h2{font-size:30px;max-width:400px}
+ .today-hero__progress{justify-content:flex-start;padding:13px 15px;border-radius:15px}
+ .today-hero__progress .ring{width:66px;height:66px}
+ .today-hero__progress .ring strong{font-size:17px}
+ .today-hero__progress .progress-count{font-size:14px}
+ .today-hero__copy>p{font-size:12px}
+ .today-section-head{margin-top:27px}
+ .today-section-head .habit-heading h2{font-size:23px}
+ .today-section-eyebrow{font-size:9px;letter-spacing:1.1px}
+ .today-plan-head{margin-top:31px}
+}
+@media(max-width:390px){
+ .today-hero{padding:20px 17px}
+ .today-hero h2{font-size:27px}
+ .today-section-head>.primary,.today-section-head>.ghost{padding:9px 10px;font-size:12px}
+ .today-count{padding:3px 7px}
+}
+/* Finish: compact mobile rhythm and a quiet brand mark */
+.brand-home{gap:0}
+.brand-home:before{content:"✦";width:30px;height:30px;margin-right:9px;display:grid;place-items:center;border-radius:10px;background:color-mix(in srgb,var(--accent) 15%,var(--panel));color:var(--accent);font-size:14px}
+.nav button{border-radius:12px}
+.nav button.active{border-color:color-mix(in srgb,var(--accent) 14%,var(--line))}
+@media(max-width:760px){
+ .today-hero{gap:13px;padding:18px 17px}
+ .today-hero h2{margin:8px 0 5px;font-size:27px;line-height:1.05}
+ .today-hero__copy>p{font-size:12px;line-height:1.45}
+ .today-hero__meta{margin-top:10px;font-size:10px}
+ .today-hero__progress{gap:12px;padding:8px 10px;background:color-mix(in srgb,var(--panel) 58%,transparent)}
+ .today-hero__progress .ring{width:54px;height:54px}
+ .today-hero__progress .ring strong{font-size:15px}
+ .today-hero__progress .metric-label{font-size:8px;letter-spacing:.9px}
+ .today-hero__progress .progress-count{margin-top:4px;font-size:13px}
+ .today-hero__progress .muted-count{font-size:10px}
+ .today-hero:after{right:-140px;bottom:-186px}
+}
 </style>
 </head>
 <body>
@@ -767,6 +849,25 @@ function setStatus(hid,k){if(k>todayKey()||!activeHabitsOn(k).some(h=>h.id===hid
 let deferredInstallPrompt=null;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferredInstallPrompt=e;});
 document.addEventListener('click',async function(e){const b=e.target.closest('#installAppBtn');if(!b)return;if(!deferredInstallPrompt){toast('Open Brave menu ⋮ and choose Install app');return}deferredInstallPrompt.prompt();await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;});
 window.addEventListener('appinstalled',function(){const b=document.getElementById('installAppBtn');if(b){b.textContent='Installed';b.disabled=true}});render();updateFocusUI();
+</script>
+<script>
+window.renderToday = function () {
+  const k=todayKey(), active=activeHabitsOn(k), done=completed(k), pct=percent(k);
+  const routines=active.map(function(h){
+    const status=dayStatus(h.id,k);
+    return '<div class="habit"><div class="habit-color" style="background:'+h.color+'"></div><div class="habit-info"><div class="habit-name">'+esc(h.name)+'</div><div class="habit-meta">'+esc(h.cat)+(h.target?' · '+esc(h.target):'')+'</div></div><button class="check '+(status==='done'?'done':status==='skipped'?'skipped':'')+'" data-check="'+esc(h.id)+'" data-day="'+k+'" aria-label="Change '+esc(h.name)+' status; currently '+status+'">'+(status==='done'?'✓':status==='skipped'?'–':'')+'</button><div class="status">'+(status==='done'?'Done':status==='skipped'?'Skipped':status==='unlogged'?'Not logged':'To do')+'</div><button class="iconbtn edit-habit" data-edit="'+esc(h.id)+'" aria-label="Edit '+esc(h.name)+'">•••</button></div>';
+  }).join('');
+  const tasks=state.tasks.filter(function(t){return t.date===k});
+  const completedTasks=tasks.filter(function(t){return t.done}).length;
+  const headline=active.length===0?'Make space for what matters.':pct===100?'You showed up for yourself.':done===0?'Start with one small thing.':'A little progress, at your pace.';
+  const detail=active.length===0?'Add a routine whenever you’re ready.':pct===100?'Your routines are complete for today. Take a moment to enjoy that.':done===0?'Choose one routine and build from there.':'You’ve checked in on '+done+' of '+active.length+' routines so far.';
+  let html='<div class="today-kicker"><span class="today-kicker__dot"></span>YOUR DAY, AT A GLANCE</div><div class="pagehead today-head"><div><h1>Today</h1><p class="sub">'+fmt(new Date(),{weekday:"long",month:"long",day:"numeric"})+'</p></div><div class="streak-pill" title="Best current streak across routines"><span aria-hidden="true">✦</span><strong>'+currentStreak()+'</strong><span class="streak-unit">day streak</span></div></div>';
+  html+='<section class="today-hero" aria-label="Today’s progress"><div class="today-hero__copy"><div class="today-hero__label">YOUR DAILY RHYTHM</div><h2>'+headline+'</h2><p>'+detail+'</p><div class="today-hero__meta"><span class="today-hero__meta-icon">'+(done===active.length&&active.length?'✓':'↗')+'</span>'+(active.length?done+' of '+active.length+' routines checked in':'A fresh page, whenever you’re ready')+'</div></div><div class="today-hero__progress"><div class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="progress-track" cx="50" cy="50" r="43" fill="none" stroke-width="7"/><circle class="progress-value" cx="50" cy="50" r="43" fill="none" stroke-width="7" stroke-linecap="round" stroke-dasharray="'+(2*Math.PI*43)+'" stroke-dashoffset="'+(2*Math.PI*43*(1-pct/100))+'"/></svg><strong>'+pct+'%</strong></div><div><div class="metric-label">TODAY’S PROGRESS</div><div class="progress-count">'+done+'<span class="muted-count"> / '+active.length+' complete</span></div></div></div></section>';
+  html+='<div class="today-section-head"><div><div class="today-section-eyebrow">SHOW UP IN SMALL WAYS</div><div class="habit-heading"><h2>Routines</h2><span class="today-count">'+done+'/'+active.length+'</span></div></div><button class="primary" id="addHabit">＋ Add routine</button></div>'+(active.length?'<div class="habit-list">'+routines+'</div>':'<div class="week-empty">'+(state.habits.length?'No routines scheduled today.':'Add one routine to get started.')+'</div>');
+  html+='<div class="today-section-head today-plan-head"><div><div class="today-section-eyebrow">KEEP THE DAY MOVING</div><div class="habit-heading"><h2>Today’s plan</h2><span class="today-count">'+completedTasks+'/'+tasks.length+'</span></div></div><button class="ghost" id="openQuickAddInline">＋ Add task</button></div>'+(tasks.length?'<div class="habit-list">'+tasks.map(taskRow).join('')+'</div>':'<div class="today-empty"><span class="today-empty__mark">○</span><div><strong>A little room in your day.</strong><p>Add a task when something comes to mind.</p></div></div>');
+  $('#main').innerHTML=html;
+};
+render();
 </script>
 </body>
 </html>
